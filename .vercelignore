@@ -1,0 +1,29 @@
+# Only the live English site goes to Vercel.
+# Vietnamese copy, old versions and local tooling stay on this machine.
+vi-backup/
+portfolio/
+.hallmark/
+.claude/
+.agent-memory/
+.spark/
+archive-portfolio-*.html
+server.mjs
+start.bat
+routes.json
+package.json
+package-lock.json
+thumbnail.png
+.env*
+.vercel/
+.gitignore
+.vercelignore
+
+# Old stylesheets, scripts and fonts not used by index.html
+assets/portfolio.css
+assets/portfolio.js
+assets/features.css
+assets/fonts.css
+assets/tweaks-panel.jsx
+assets/fonts/IBMPlexMono-*
+assets/fonts/PlayfairDisplay-*
+assets/fonts/SpaceGrotesk-*

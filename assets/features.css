@@ -1,0 +1,345 @@
+/* ============================================================
+   Features add-on: Lab (ROI calc + CSV analyzer), chat Q&A, PDF
+   Visual tokens follow the original stylesheet exactly.
+   ============================================================ */
+
+/* ---------- Lab section ---------- */
+.lab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.lab-note{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lab-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+.lab-kpis .kv{font-size:19px}
+
+.roi-verdict{
+  margin-top:18px;padding:14px 18px;border-radius:10px;font-size:14px;line-height:1.6;
+  border:1px solid var(--line);background:var(--bg);color:var(--ink-2);
+}
+.roi-verdict b{color:var(--ink);font-weight:600}
+.roi-verdict.ok{background:var(--accent-soft);border-color:#D8E0DA;color:var(--ink-2)}
+.roi-verdict.ok b{color:var(--accent)}
+
+.map-row{
+  margin-top:18px;padding-top:18px;border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+}
+.map-row[hidden]{display:none}
+.map-row select{
+  font-family:inherit;font-size:13px;color:var(--ink);
+  background:var(--bg);border:1px solid var(--line);border-radius:6px;
+  padding:8px 10px;width:100%;transition:border-color .2s;
+}
+.map-row select:focus{outline:none;border-color:var(--accent)}
+
+.lab-comment{
+  margin-top:18px;font-size:14px;color:var(--ink-2);line-height:1.65;
+  border-left:2px solid var(--line-strong);padding-left:14px;max-width:70ch;
+}
+.lab-comment b{color:var(--ink);font-weight:600}
+
+.pdf-hint{font-size:13px;color:var(--muted);align-self:center;line-height:1.5}
+
+/* [hidden] must win over display:grid / display:block rules above */
+#lab [hidden]{display:none!important}
+
+/* ---------- Chat Q&A ---------- */
+.chat-fab{
+  position:fixed;right:22px;bottom:22px;z-index:130;
+  display:flex;align-items:center;gap:9px;
+  background:var(--ink);color:#fff;border:1px solid var(--ink);
+  border-radius:999px;padding:12px 18px;cursor:pointer;font-family:inherit;font-size:13.5px;
+  box-shadow:0 8px 24px rgba(27,26,24,.18);
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.chat-fab:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-1px)}
+.chat-fab svg{width:16px;height:16px;flex-shrink:0}
+
+.chat-panel{
+  position:fixed;right:22px;bottom:80px;z-index:131;
+  width:min(380px,calc(100vw - 32px));max-height:min(600px,calc(100vh - 120px));
+  display:none;flex-direction:column;
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 18px 48px rgba(27,26,24,.22);overflow:hidden;
+}
+.chat-panel.open{display:flex;animation:rise .3s ease both}
+
+.chat-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:15px 18px;border-bottom:1px solid var(--line);background:var(--bg);
+}
+.chat-title{font-size:14.5px;font-weight:600;letter-spacing:-.01em}
+.chat-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.chat-close{
+  background:none;border:none;font-family:inherit;font-size:22px;line-height:1;
+  color:var(--muted);cursor:pointer;padding:2px 6px;flex-shrink:0;
+}
+.chat-close:hover{color:var(--ink)}
+
+.chat-body{
+  flex:1;overflow-y:auto;padding:16px 16px 8px;
+  display:flex;flex-direction:column;gap:10px;min-height:200px;
+}
+.chat-msg{max-width:88%;font-size:13.5px;line-height:1.6;padding:10px 14px;border-radius:12px}
+.chat-msg.user{
+  align-self:flex-end;background:var(--ink);color:#fff;
+  border-bottom-right-radius:4px;white-space:pre-wrap;word-break:break-word;
+}
+.chat-msg.bot{
+  align-self:flex-start;background:var(--bg);border:1px solid var(--line);
+  color:var(--ink-2);border-bottom-left-radius:4px;word-break:break-word;
+}
+.chat-msg.bot b{color:var(--ink);font-weight:600}
+.chat-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chat-actions a,.chat-actions button{
+  font-family:inherit;font-size:12px;padding:6px 12px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);
+  cursor:pointer;text-decoration:none;transition:border-color .2s,color .2s;
+}
+.chat-actions a:hover,.chat-actions button:hover{border-color:var(--accent);color:var(--accent)}
+
+.chat-typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px}
+.chat-typing span{
+  width:6px;height:6px;border-radius:50%;background:var(--line-strong);
+  animation:chatBlink 1s infinite;
+}
+.chat-typing span:nth-child(2){animation-delay:.18s}
+.chat-typing span:nth-child(3){animation-delay:.36s}
+@keyframes chatBlink{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-2px)}}
+
+.chat-chips{
+  display:flex;gap:6px;overflow-x:auto;padding:10px 14px;
+  border-top:1px solid var(--line);scrollbar-width:none;
+}
+.chat-chips::-webkit-scrollbar{display:none}
+.chat-chip{
+  flex-shrink:0;font-family:inherit;font-size:12px;color:var(--ink-2);
+  background:transparent;border:1px solid var(--line);border-radius:999px;
+  padding:6px 12px;cursor:pointer;transition:border-color .2s,color .2s;
+}
+.chat-chip:hover{border-color:var(--accent);color:var(--accent)}
+
+.chat-input{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+.chat-input input{
+  flex:1;min-width:0;font-family:inherit;font-size:13.5px;
+  background:var(--bg);border:1px solid var(--line);border-radius:999px;
+  padding:10px 16px;color:var(--ink);
+}
+.chat-input input:focus{outline:none;border-color:var(--accent)}
+.chat-send{
+  width:38px;height:38px;flex-shrink:0;border-radius:50%;
+  background:var(--ink);color:#fff;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:background .2s;
+}
+.chat-send:hover{background:var(--accent)}
+.chat-send svg{width:15px;height:15px}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .lab-grid{grid-template-columns:minmax(0,1fr)}
+  .map-row{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:720px){
+  .chat-fab{right:16px;bottom:16px;padding:11px 16px}
+  .chat-panel{right:12px;left:12px;width:auto;bottom:74px}
+  .pdf-hint{align-self:flex-start;max-width:60%}
+}
+
+/* ---------- print sheet (PDF via browser print) ---------- */
+#print-sheet{display:none}
+
+@media print{
+  @page{margin:14mm}
+  body>*:not(#print-sheet){display:none!important}
+  #print-sheet{display:block!important}
+  html{scroll-behavior:auto}
+
+  .ps-doc{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:10.5pt;line-height:1.55;color:#111;
+  }
+  .ps-head{border-bottom:2.5pt solid #111;padding-bottom:10pt;margin-bottom:6pt}
+  .ps-name{font-size:22pt;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+  .ps-role{font-size:12pt;color:#3E564B;font-weight:600;margin-top:3pt}
+  .ps-contact{font-size:9.5pt;color:#555;margin-top:6pt;display:flex;flex-wrap:wrap;gap:4pt 16pt}
+
+  .ps-sec{
+    font-size:9.5pt;letter-spacing:.14em;text-transform:uppercase;color:#666;font-weight:700;
+    border-bottom:1pt solid #CCC;padding-bottom:3pt;margin:15pt 0 8pt;
+  }
+  .ps-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10pt}
+  .ps-metric .n{font-size:16pt;font-weight:700;line-height:1.1}
+  .ps-metric .l{font-size:8.5pt;color:#555;margin-top:2pt;line-height:1.4}
+
+  .ps-case{margin-bottom:11pt;break-inside:avoid;page-break-inside:avoid}
+  .ps-case-title{font-size:12pt;font-weight:700}
+  .ps-case-tag{font-size:8.5pt;color:#777;text-transform:uppercase;letter-spacing:.1em}
+  .ps-case-sub{font-size:9pt;color:#666;margin:1pt 0 3pt}
+  .ps-case p{font-size:9.5pt;margin:2.5pt 0;color:#333}
+  .ps-case h5{display:inline;font-size:9.5pt;font-weight:700;color:#3E564B;margin:0}
+  .ps-result{
+    background:#EEF1EF;border:1pt solid #C9D3CC;border-radius:4pt;
+    padding:5pt 9pt;font-size:9.5pt;margin-top:4pt;
+  }
+
+  .ps-exp{margin-bottom:6pt;break-inside:avoid;page-break-inside:avoid;font-size:9.5pt}
+  .ps-exp b{font-size:10.5pt}
+  .ps-date{color:#777;font-size:9pt}
+
+  .ps-contact-line{font-size:10pt;color:#222}
+  .ps-foot{margin-top:16pt;border-top:1pt solid #CCC;padding-top:7pt;font-size:8.5pt;color:#666}
+}
+
+/* ---------- A/B significance card ---------- */
+.ab-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ab-col{border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px;background:var(--bg)}
+.ab-col-title{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:12px}
+.ab-col .field{margin-bottom:10px}
+.ab-col .field:last-of-type{margin-bottom:6px}
+.ab-rate{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--muted);margin-top:8px;border-top:1px solid var(--line);padding-top:10px}
+.ab-rate b{font-size:17px;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.ab-conf{max-width:210px;margin-top:14px}
+.ab-card .lab-kpis{margin-top:14px}
+
+/* ---------- funnel card ---------- */
+.funnel-inputs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.funnel-rows{margin-top:20px;display:flex;flex-direction:column;gap:8px}
+.f-row{display:grid;grid-template-columns:112px minmax(0,1fr) 150px;align-items:center;gap:12px}
+.f-name{font-size:12.5px;color:var(--ink-2);text-align:right;line-height:1.4}
+.f-bar-wrap{background:var(--bg);border:1px solid var(--line);border-radius:6px;height:30px;overflow:hidden}
+.f-bar{height:100%;background:#5B8A72;border-radius:5px 0 0 5px;min-width:3px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.f-row.weak .f-bar{background:var(--dark-warm)}
+.f-row.weak .f-name{color:var(--ink);font-weight:600}
+.f-tag{display:inline-block;font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:var(--dark-warm);color:#fff;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.f-meta{font-size:11.5px;color:var(--muted);line-height:1.5;font-variant-numeric:tabular-nums}
+.f-meta b{color:var(--ink);font-weight:600;display:block;font-size:13px}
+
+/* ---------- LTV card (full width) ---------- */
+.ltv-card{grid-column:1 / -1}
+.ltv-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.ltv-tab{
+  font-family:inherit;font-size:12.5px;color:var(--ink-2);
+  background:transparent;border:1px solid var(--line);
+  padding:7px 14px;border-radius:999px;cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.ltv-tab:hover{border-color:var(--line-strong)}
+.ltv-tab.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.ltv-panel{display:none}
+.ltv-panel.active{display:block;animation:rise .35s ease both}
+.ltv-desc{font-size:13.5px;color:var(--muted);max-width:74ch;line-height:1.65;margin:2px 0 16px}
+.ltv-fin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ltv-fin + .code-note{margin-top:16px}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px}
+.ltv-table th,.ltv-table td{white-space:nowrap}
+.ltv-table .kpi-hi{color:var(--accent);font-weight:600}
+
+/* ---------- CSV card head buttons ---------- */
+.head-btns{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mini-upload{
+  font-size:12.5px;color:var(--muted);cursor:pointer;
+  border-bottom:1px dashed var(--line-strong);padding-bottom:1px;
+  transition:color .2s,border-color .2s;
+}
+.mini-upload:hover{color:var(--accent);border-color:var(--accent)}
+.csv-src{font-size:12.5px;color:var(--muted);margin-top:12px}
+.csv-src b{color:var(--ink-2);font-weight:600}
+
+/* ---------- mobile nav toggle ---------- */
+.nav-toggle{
+  display:none;flex-direction:column;justify-content:center;gap:5px;
+  background:none;border:none;cursor:pointer;padding:10px 2px;
+}
+.nav-toggle span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .3s ease,opacity .3s ease}
+.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ---------- mobile native feel ---------- */
+body{-webkit-tap-highlight-color:transparent}
+.btn,.chip,.tab,.tool-tab,.chat-chip,.chat-send,.field input,.field select{-webkit-user-select:none;user-select:none}
+input,select,button{touch-action:manipulation}
+@media (max-width:900px){
+  .funnel-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ltv-fin{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .f-row{grid-template-columns:92px minmax(0,1fr) 130px}
+}
+@media (max-width:720px){
+  /* hamburger nav */
+  .nav-toggle{display:flex}
+  .nav-links{
+    position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;gap:4px;
+    background:rgba(244,242,238,.97);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+    padding:12px 20px 20px;
+    font-size:16px;
+  }
+  .nav-links a{display:block;padding:11px 0}
+  .nav-links.open{display:flex;animation:rise .25s ease both}
+
+  /* 16px inputs prevent iOS focus zoom */
+  .field input,.field select,.chat-input input,.roi-verdict{font-size:16px}
+  .roi-verdict{font-size:14px}
+
+  /* larger touch targets */
+  .tab,.chip,.tool-tab,.ltv-tab{padding:12px 20px}
+  .btn{padding:12px 20px}
+  .chat-chip{padding:9px 14px}
+
+  /* tables readable + scrollable */
+  .compare-table,.mini-table{font-size:13px}
+  .kpi .kv{font-size:18px}
+
+  .funnel-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ab-grid{grid-template-columns:minmax(0,1fr)}
+  .f-row{grid-template-columns:84px minmax(0,1fr) 118px;gap:8px}
+  .f-meta{font-size:10.5px}
+  .f-meta b{font-size:12px}
+  .ltv-fin{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+  /* safe-area aware floating elements */
+  .chat-fab{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .chat-panel{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+}
+
+/* ---------- viewport width guard (fixes Lab overflowing horizontally) ----------
+   Grid items default to min-width:auto; <input> keeps an intrinsic width, which
+   stretched 1fr tracks past the viewport. Every lab grid now uses minmax(0,1fr),
+   and these hard guards make sure no card can ever widen the page again. */
+html{overflow-x:clip}
+.lab-grid > *,.tool-card,.ab-col,.field,.kpi,.f-row{min-width:0}
+.field input,.field select,.chat-input input{box-sizing:border-box;min-width:0}
+.kpi-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lab-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kpi .kv{overflow-wrap:anywhere}
+.compare-table{table-layout:auto}
+#labBars .bar-col{min-width:0}
+#labBars .bar-label{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- CTA button (#dashSample: Load sample data) ----------
+   Same tokens as the rest of the site (accent green on cream), just
+   promoted from a ghost text link to a real CTA: filled, larger,
+   hover lift + shadow. Position in the card header is unchanged. */
+.cta-btn{
+  display:inline-flex;align-items:center;gap:8px;flex-shrink:0;
+  background:var(--accent);color:#fff;border:1px solid var(--accent);
+  font-family:inherit;font-size:13.5px;font-weight:600;letter-spacing:.01em;
+  padding:11px 20px;border-radius:8px;cursor:pointer;
+  box-shadow:0 1px 2px rgba(27,26,24,.10);
+  transition:background .2s,border-color .2s,box-shadow .25s,transform .15s;
+}
+.cta-btn:hover{
+  background:#2C4136;border-color:#2C4136;
+  transform:translateY(-1px);
+  box-shadow:0 6px 16px rgba(62,86,75,.28);
+}
+.cta-btn:active{transform:translateY(0);box-shadow:0 2px 6px rgba(62,86,75,.22)}
+.cta-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cta-btn svg{flex-shrink:0;opacity:.9}
+#tool2 .tool-card-head,#csvCard .tool-card-head{flex-wrap:wrap}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  .chat-panel.open{animation:none}
+  .chat-fab,.chat-chip,.chat-send,.chat-actions a,.chat-actions button{transition:none}
+  .chat-typing span{animation:none}
+}

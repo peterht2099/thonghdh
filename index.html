@@ -1,0 +1,2514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F8F9FB">
+<meta name="description" content="Ho Dac Hieu Thong, Performance Marketer and User Acquisition in Ho Chi Minh City: mobile app UA (IAP, IAA, hybrid), case studies, experience and planning tools I built for Media Planning and ad optimization.">
+<meta name="creative-medium" content="interactive-prototype">
+<title>Ho Dac Hieu Thong | Performance Marketer, User Acquisition</title>
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preload" as="style" href="assets/site.css">
+<link rel="preload" as="script" href="assets/qa-data.js">
+<link rel="preload" as="script" href="assets/features.js">
+<link rel="preload" as="script" href="assets/tools.js">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="brand">H.D.H. Thong</div>
+    <nav class="nav-links">
+      <a href="#ua">UA</a>
+      <a href="#work">Case study</a>
+      <a href="#experience">Experience</a>
+      <a href="#clients">Clients</a>
+      <a href="#lab">Try my tool</a>
+      <a href="#contact" class="nav-action">Contact</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO: Index -->
+  <section class="hero" id="top">
+    <canvas class="field-canvas" id="fieldCanvas" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1>Ho Dac Hieu Thong</h1>
+      <p class="hero-line">Performance Marketer and User Acquisition, 3+ years of experience.</p>
+      <div class="hero-actions">
+        <a class="key key--primary" href="mailto:hieuthong.workmail@gmail.com">Send email</a>
+        <a class="phone link" href="tel:+84826057370">(+84) 826 057 370</a>
+      </div>
+      <div class="hero-meta">
+        <a href="mailto:hieuthong.workmail@gmail.com">hieuthong.workmail@gmail.com</a>
+        <span>Ho Chi Minh City, Viet Nam</span>
+      </div>
+
+    </div>
+    <div class="wrap brands">
+      <p class="brands-label">Brands, apps and games I have run ads for</p>
+      <div class="brands-viewport">
+        <ul class="brands-track">
+          <li data-logo="galaxy-play">Galaxy Play</li>
+          <li data-logo="hoyoverse">miHoYo</li>
+          <li data-logo="bluepoch">Bluepoch</li>
+          <li data-logo="aerosync">AeroSync</li>
+          <li data-logo="bonboncar">Bonboncar</li>
+          <li data-logo="mtd-technology">MTD Technology</li>
+          <li data-logo="lacoste">Lacoste</li>
+          <li data-logo="acfc">ACFC</li>
+          <li data-logo="lyn">LyN</li>
+          <li data-logo="marimekko">Marimekko</li>
+          <li data-logo="jnto">JNTO</li>
+          <li data-logo="zoetis">Zoetis</li>
+          <li data-logo="thien-long">Thiên Long</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- LETTER -->
+  <section class="section" id="about">
+    <div class="wrap letter">
+      <h2 class="sec-title reveal">About</h2>
+      <div class="letter-body reveal">
+        <p>
+          I am a Performance Marketer with 3+ years of experience bridging data, strategy, and execution. Starting in
+          Market Research gave me an analytical mindset to decode user behavior, while Media Planning taught me how to
+          structure budgets, manage stakeholders, and build full-funnel roadmaps.
+        </p>
+        <p>
+          Combining these foundations, I don't optimize ads in a vacuum. Across gaming and apps (IAP, IAA, and booking
+          models) on Meta, TikTok, AppLovin, and Moloco, I look past surface-level ROAS. By tracking MMP postbacks
+          (AppsFlyer, Adjust), cohort LTV, and diagnostic metrics like CTR and CPC, I uncover what actually drives
+          profitable user acquisition, pairing hard technical metrics with sharp creative intuition.
+        </p>
+      </div>
+    </div>
+    <div class="wrap sub-block" id="approach">
+      <h3 class="sub-title reveal">How I handle a performance brief</h3>
+
+      <ol class="steps reveal">
+        <li>
+          <h4>Receive the brief</h4>
+          <p>If the client already has a target: check it and assess whether it is achievable. If not: set a reasonable target based on the available data.</p>
+        </li>
+        <li>
+          <h4>Set the target</h4>
+          <p>Compare spend history, actual performance (ROAS, CIR), CTR, link CPC and past schemes. From this, conclude whether the given target is not achievable, or propose a more realistic one.</p>
+        </li>
+        <li>
+          <h4>Run by scheme</h4>
+          <p>Identify the main schemes that drive total performance (double day, end of season sale) and put a larger share of the budget into those periods.</p>
+        </li>
+      </ol>
+
+      <p class="step-note reveal">
+        Special dates such as 20/10 or 20/11 do not always have their own scheme, but they still affect
+        buying behavior, so I still include them in the plan.
+      </p>
+    </div>
+  </section>
+
+  <!-- USER ACQUISITION -->
+  <section class="section ua" id="ua">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="sec-title">User Acquisition/App Performance</h2>
+        <p class="sec-lead">Results by app. Each app has a different monetization model.</p>
+      </div>
+
+      <h3 class="ua-group reveal">App projects, freelance</h3>
+      <ol class="ua-ledger reveal">
+        <li class="ua-row">
+          <div class="metric ua-fig"><span class="num">70%</span><span class="lbl">D7 ROAS on in-app ad revenue</span></div>
+          <div class="ua-name"><h4>Ling Tutor</h4><p>Language learning app, IAA, US market</p></div>
+          <div class="ua-note"><p>Reached 70% D7 ROAS even with a brand-new TikTok account, no original creatives from the client and a low store rating.</p><p class="ua-meta">TikTok, 3,000 USD per month and growing</p><button class="ua-more" type="button" aria-expanded="false" aria-controls="caseLing">See the case<svg class="arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v15"/><path d="M5.5 13l6.5 6.5 6.5-6.5"/></svg></button></div>
+          <div class="ua-case" id="caseLing">
+            <div class="case-steps">
+              <div><h5>Situation</h5><p>Ling Tutor is a language learning app for the US market that earns from in-app ads. I started on a brand-new TikTok account with no history, the client had no original creatives, and the app had a low store rating.</p></div>
+              <div><h5>What I did</h5><p>I built the account around creative concepts. Each campaign holds one concept and one batch of new creatives, and runs on one bid strategy: IAA revenue optimization, or target ROAS D0 at 65%, 70% or 85%. Every campaign follows one naming rule, so results can be read by concept, batch and bid.</p></div>
+              <div><h5>Result</h5><p><b>70% D7 ROAS</b> on in-app ad revenue at <b>3,000 USD per month</b>, with budget still growing.</p></div>
+            </div>
+            <figure class="struct" aria-label="Ling Tutor campaign structure">
+              <figcaption>Campaign structure on TikTok</figcaption>
+              <div class="struct-root">TikTok account, US, Ling Tutor (IAA)</div>
+              <div class="struct-split">
+                <div class="struct-col">
+                  <h5>Bid: IAA revenue optimization</h5>
+                  <p>Campaign per concept and batch</p>
+                </div>
+                <div class="struct-col">
+                  <h5>Bid: target ROAS D0</h5>
+                  <p>Targets at 65%, 70% and 85%</p>
+                </div>
+              </div>
+              <ul class="struct-chips" aria-label="Creative concepts">
+                <li>Robot</li><li>Daily life</li><li>Blue collar</li><li>Beverage</li><li>Street food</li><li>Outside</li><li>In car</li><li>Mixed</li>
+              </ul>
+              <p class="struct-leaf">Ad group: one concept batch (B1 to B10). Ads: single creatives, for example "Man fixes a water pipe" or "Robot teaches pronunciation".</p>
+              <div class="name-decode" aria-label="Campaign naming rule">
+                <span><code>MTD01</code><small>Account</small></span>
+                <span><code>TT</code><small>Channel</small></span>
+                <span><code>ROAS D0_70%</code><small>Bid and target</small></span>
+                <span><code>Lingtutor</code><small>App</small></span>
+                <span><code>US</code><small>Market</small></span>
+                <span><code>Robot</code><small>Concept</small></span>
+                <span><code>B9</code><small>Batch</small></span>
+                <span><code>111226</code><small>Launch date</small></span>
+              </div>
+            </figure>
+          </div>
+        </li>
+        <li class="ua-row">
+          <div class="metric ua-fig"><span class="num">23,435</span><span class="lbl">paying subscribers, CAC 25,185 VND</span></div>
+          <div class="ua-name"><h4>Galaxy Play</h4><p>OTT movie streaming app, IAP subscription, App + Web</p></div>
+          <div class="ua-note"><p>Budget was cut by 61.2% mid-campaign, from 1.52B to 590M VND, and gross revenue still held at 1.45B VND.</p><p class="ua-meta">CIR from 62.6% down to 40.4%, equal to ROAS from 1.6 up to 2.5</p><button class="ua-more" type="button" aria-expanded="false" aria-controls="caseGp">See the case<svg class="arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v15"/><path d="M5.5 13l6.5 6.5 6.5-6.5"/></svg></button></div>
+          <div class="ua-case" id="caseGp">
+            <div class="case-steps">
+              <div><h5>Situation</h5><p>Galaxy Play is an OTT streaming app that earns from subscription plans on App and Web. In the middle of the campaign the client cut the budget by 61.2%, from 1.52B to 590M VND.</p></div>
+              <div><h5>What I did</h5><p>I audited the MMP data to see which platform brought paying users on each operating system, then split the budget by platform and OS: iOS on TikTok, Android on Meta. This way each platform bought only one OS. Inside each platform, I also split campaigns by region: North and South Vietnam.</p></div>
+              <div><h5>Result</h5><p>Gross revenue held at <b>1.45B VND</b>, with <b>23,435 paying subscribers</b> at a CAC of 25,185 VND. Blended CIR fell from <b>62.6% to 40.4%</b>, equal to ROAS from 1.6 to 2.5.</p></div>
+            </div>
+            <div class="case-visuals">
+              <figure class="cmp" aria-label="Galaxy Play budget and CIR, before and after">
+                <figcaption>Before and after the budget cut</figcaption>
+                <div class="cmp-row">
+                  <span class="cmp-label">Budget</span>
+                  <div class="cmp-track"><span class="cmp-bar cmp-bar--before" style="--w:1"></span></div><span class="cmp-val">1.52B VND</span>
+                  <span class="cmp-label cmp-label--sub">after</span>
+                  <div class="cmp-track"><span class="cmp-bar" style="--w:0.388"></span></div><span class="cmp-val">590M VND</span>
+                </div>
+                <div class="cmp-row">
+                  <span class="cmp-label">CIR</span>
+                  <div class="cmp-track"><span class="cmp-bar cmp-bar--before" style="--w:0.626"></span></div><span class="cmp-val">62.6%</span>
+                  <span class="cmp-label cmp-label--sub">after</span>
+                  <div class="cmp-track"><span class="cmp-bar" style="--w:0.404"></span></div><span class="cmp-val">40.4%</span>
+                </div>
+                <p class="cmp-note">Lower CIR is better. Gross revenue held at 1.45B VND.</p>
+              </figure>
+              <figure class="struct" aria-label="Galaxy Play platform and OS split">
+                <figcaption>Platform, OS and region split</figcaption>
+                <div class="struct-root">MMP data audit (paying users by platform and OS)</div>
+                <div class="struct-split">
+                  <div class="struct-col"><h5>iOS</h5><p>Bought on TikTok</p><ul class="struct-chips" aria-label="TikTok campaigns by region"><li>North</li><li>South</li></ul></div>
+                  <div class="struct-col"><h5>Android</h5><p>Bought on Meta</p><ul class="struct-chips" aria-label="Meta campaigns by region"><li>North</li><li>South</li></ul></div>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </li>
+        <li class="ua-row">
+          <div class="metric ua-fig"><span class="num">226</span><span class="lbl">verified in-app bookings, CPR about 314k</span></div>
+          <div class="ua-name"><h4>Bonboncar</h4><p>Self-drive car rental app, in-app event optimization for booking</p></div>
+          <div class="ua-note"><p>New ad account, 190M VND budget. I set my own bid limits and tested Lead Form with Message Ads.</p><p class="ua-meta">Plus 852 message leads, CPL about 139.6k</p><button class="ua-more" type="button" aria-expanded="false" aria-controls="caseBbc">See the case<svg class="arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v15"/><path d="M5.5 13l6.5 6.5 6.5-6.5"/></svg></button></div>
+          <div class="ua-case" id="caseBbc">
+            <div class="case-steps">
+              <div><h5>Situation</h5><p>Bonboncar is a self-drive car rental app entering the market. I started on a brand-new ad account with a 190M VND budget.</p></div>
+              <div><h5>What I did</h5><p>I optimized the app campaigns for the in-app booking event, set custom bid limits, and tested Lead Form against Message Ads to find the cheapest path to a qualified customer.</p></div>
+              <div><h5>Result</h5><p><b>226 verified in-app bookings</b> at a CPR of about 314k VND, and <b>852 qualified message leads</b> at a CPL of about 139.6k VND.</p></div>
+            </div>
+            <figure class="split-fig" aria-label="Bonboncar budget split: 71M VND for bookings, 119M VND for message leads">
+              <figcaption>Where the 190M VND budget went</figcaption>
+              <div class="split-bar"><span style="--w:0.374">71M</span><span style="--w:0.626">119M</span></div>
+              <div class="split-legend">
+                <div><b>71M VND</b> on in-app booking: 226 bookings, CPR about 314k</div>
+                <div><b>119M VND</b> on Message Ads: 852 leads, CPL about 139.6k</div>
+              </div>
+            </figure>
+          </div>
+        </li>
+      </ol>
+
+      <h3 class="ua-group reveal">Games at Blue Media</h3>
+      <ol class="ua-ledger ua-ledger--compact reveal">
+        <li class="ua-row">
+          <div class="metric ua-fig"><span class="num">$0.20</span><span class="lbl">CPI blended</span></div>
+          <div class="ua-name"><h4>WhileFun (AeroSync)</h4><p>Multi-game app, Indonesia, Facebook, TikTok</p></div>
+          <div class="ua-note"><p>WhileFun holds many games in one app. I split campaigns into multi-game (MG) and single-game (SG) creatives.</p><button class="ua-more" type="button" aria-expanded="false" aria-controls="caseWf">See the case<svg class="arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v15"/><path d="M5.5 13l6.5 6.5 6.5-6.5"/></svg></button></div>
+          <div class="ua-case" id="caseWf">
+            <div class="case-steps">
+              <div><h5>Situation</h5><p>WhileFun is a multi-game app: many casual games inside one app. I ran it for the Indonesia market. Users install the app, not a single game, so the ads must sell the app idea and still show real gameplay.</p></div>
+              <div><h5>What I did</h5><p>I split the campaigns by creative type. MG (multi-game) campaigns run creatives that show several games together, to explain the main concept of the app. SG (single-game) campaigns run creatives for one specific game. Creatives were built on player insights.</p></div>
+              <div><h5>Result</h5><p>A blended CPI of <b>$0.20</b> in Indonesia across Facebook and TikTok.</p></div>
+            </div>
+            <figure class="struct" aria-label="WhileFun campaign split: multi-game and single-game">
+              <figcaption>Campaign split by creative type</figcaption>
+              <div class="struct-root">WhileFun app (many games in one app)</div>
+              <div class="struct-split">
+                <div class="struct-col"><h5>MG: multi-game</h5><p>One creative shows several games, to sell the app concept</p></div>
+                <div class="struct-col"><h5>SG: single game</h5><p>One creative shows one game, to sell that game</p></div>
+              </div>
+            </figure>
+          </div>
+        </li>
+        <li class="ua-row">
+          <div class="metric ua-fig"><span class="num">40%</span><span class="lbl">ROAS after 7 days, 10% on day 1</span></div>
+          <div class="ua-name"><h4>Reverse: 1999 (Bluepoch)</h4><p>Moloco</p></div>
+          <div class="ua-note"><p>Controlled creative placements, cut weak placements and blocked publishers that were wasting budget.</p></div>
+        </li>
+        <li class="ua-row">
+          <div class="metric ua-fig"><span class="num">$0.27</span><span class="lbl">CPI Coffee Run Puzzle</span></div>
+          <div class="ua-name"><h4>IEC</h4><p>Russia, Yandex Direct</p></div>
+          <div class="ua-note"><p>Water Loop Puzzle reached a CPA of $0.4 for the Rewarded Ads event.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section class="section" id="work" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="sec-title">Five cases and how I handled them</h2>
+      </div>
+
+      <div class="tabs reveal" role="tablist">
+        <button class="tab active" data-case="c1">Lacoste</button>
+        <button class="tab" data-case="c2">LyN</button>
+        <button class="tab" data-case="c3">JNTO</button>
+        <button class="tab" data-case="c4">ACFC</button>
+        <button class="tab" data-case="c5">Binrou Bakery</button>
+      </div>
+
+      <!-- CASE 1 -->
+      <div class="case-panel active" id="c1">
+        <div class="case-top">
+          <h3>Off-peak season</h3>
+          <span class="case-tag">Lacoste / Fashion Retail</span>
+        </div>
+        <p class="case-sub">September, after the end of season scheme ended.</p>
+
+        <div class="case-grid">
+          <div class="cell">
+            <h4>Situation</h4>
+            <p>
+              September is a clear low period for retail, after the EOS scheme ends.
+              Same period last year: 187M spend, only 3.6 ROAS.
+            </p>
+          </div>
+          <div class="cell">
+            <h4>Insight</h4>
+            <p>
+              After EOS, buying demand is low for a while, so a drop in performance is normal.
+              Hypothesis: keeping spend high in a low-demand month would make ROAS fall further.
+            </p>
+          </div>
+          <div class="cell">
+            <h4>Tactics</h4>
+            <p>
+              Cut the monthly budget to 116M, 38% lower than the same period last year, to protect
+              net profit.
+            </p>
+            <p>
+              Set aside 30% of the budget for Advantage+ Shopping Campaigns (ASC) on D-Day
+              to reach the remaining high-intent buyers.
+            </p>
+          </div>
+          <div class="cell">
+            <h4>Achievement</h4>
+            <p>
+              Reached 8.3 ROAS, 130% better than the same period last year, while spend was almost 40% lower.
+            </p>
+          </div>
+        </div>
+
+        <div class="result">
+          <span class="rl">Result</span>
+          <span class="rv">8.3 ROAS</span>
+          <span class="rd">+130% vs. same period last year, budget 38% lower</span>
+        </div>
+      </div>
+
+      <!-- CASE 2 -->
+      <div class="case-panel" id="c2">
+        <div class="case-top">
+          <h3>Predictive funnel auditing</h3>
+          <span class="case-tag">LyN / Fashion Retail</span>
+        </div>
+        <p class="case-sub">September, with a CIR target of 10.2%.</p>
+
+        <div class="case-grid">
+          <div class="cell">
+            <h4>Situation</h4>
+            <p>
+              August had no major scheme, so growth was almost flat. The September target was a
+              tight CIR: 10.2%.
+            </p>
+            <p>
+              Challenge: low ROAS in early September made the team hesitate. The risk was spending budget
+              without assured conversions.
+            </p>
+          </div>
+          <div class="cell">
+            <h4>Insight</h4>
+            <p>
+              Historical data showed that customers hold back their purchases during pre-warm days to wait
+              for discounts.
+            </p>
+            <p>
+              Signal: %ATC and CTR rose sharply while conversions stayed low. This confirmed
+              holding demand: buyers already intended to buy, but they were holding orders until D-Day.
+            </p>
+          </div>
+          <div class="cell">
+            <h4>Tactics</h4>
+            <p>
+              Pre-sale guard: kept the budget for Add to Cart and ViewContent objectives on
+              the quiet days, to build a large retargeting pool.
+            </p>
+            <p>
+              Momentum capture: scaled the budget up strongly as soon as the held-back purchases came in on D-Day.
+            </p>
+          </div>
+          <div class="cell">
+            <h4>Achievement</h4>
+            <p>
+              Final CIR was 9.62%, 0.58 percentage points better than the original plan.
+            </p>
+            <table class="mini-table">
+              <thead>
+                <tr><th>Date</th><th>Status</th><th>CTR</th><th>ATC</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>04/09</td><td>BAU</td><td>1.42%</td><td>4.10%</td></tr>
+                <tr><td>06/09</td><td>Pre-warm</td><td>3.85%</td><td>7.80%</td></tr>
+                <tr><td>08/09</td><td>Spike</td><td>6.95%</td><td>13.45%</td></tr>
+                <tr><td>09/09</td><td>D-Day</td><td class="hi">7.92%</td><td class="hi">18.50%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="result">
+          <span class="rl">Result</span>
+          <span class="rv">9.62% CIR</span>
+          <span class="rd">0.58 percentage points better than plan</span>
+        </div>
+      </div>
+
+      <!-- CASE 3 -->
+      <div class="case-panel" id="c3">
+        <div class="case-top">
+          <h3>Geographic expansion and unit cost optimization</h3>
+          <span class="case-tag">JNTO / Japan Tourism</span>
+        </div>
+        <p class="case-sub">Message Start campaign, with a KPI of 360,000 VND per message.</p>
+
+        <div class="case-grid">
+          <div class="cell">
+            <h4>Situation</h4>
+            <p>
+              Promoting Japan tours through Message Start. Constraint: the client asked to run only in
+              Ho Chi Minh City.
+            </p>
+            <p>
+              Problem: cost per message reached 420,000 VND, 17% over the KPI, because auction density in
+              Ho Chi Minh City was too high.
+            </p>
+          </div>
+          <div class="cell">
+            <h4>Insight</h4>
+            <p>
+              Ho Chi Minh City is the main hub, but the high number of advertisers pushed CPM to an inefficient level.
+            </p>
+            <p>
+              Opportunity: nearby provinces such as Vũng Tàu, Tây Ninh and Long An have high-income groups with good buying power,
+              but much lower auction competition.
+            </p>
+          </div>
+          <div class="cell">
+            <h4>Tactics</h4>
+            <p>
+              Advised the client to remove the rule to run only in Ho Chi Minh City, with data on the economic potential of
+              nearby provinces.
+            </p>
+            <p>
+              Moved targeting to the nearby hubs and to suburban districts with high living standards.
+              Used the CPM gap between areas to bring the overall unit cost down.
+            </p>
+          </div>
+          <div class="cell">
+            <h4>Achievement</h4>
+            <p>
+              Unit cost fell from 420,000 VND to about 305,000 VND, a 27% drop and
+              lower than the original KPI.
+            </p>
+          </div>
+        </div>
+
+        <div class="result">
+          <span class="rl">Result</span>
+          <span class="rv">-27% unit cost</span>
+          <span class="rd">420,000 VND down to about 305,000 VND per message</span>
+        </div>
+      </div>
+
+      <!-- CASE 4 -->
+      <div class="case-panel" id="c4">
+        <div class="case-top">
+          <h3>Checking page structure to expand SEM</h3>
+          <span class="case-tag">ACFC / E-commerce</span>
+        </div>
+        <p class="case-sub">The SEM campaign had reached its limit and the client asked for more traffic.</p>
+
+        <div class="case-grid">
+          <div class="cell">
+            <h4>Situation</h4>
+            <p>
+              The Brand Search campaign already had a 41% CTR. The client asked for more traffic volume
+              and CTR, while the main keyword groups were almost fully used.
+            </p>
+          </div>
+          <div class="cell">
+            <h4>Insight</h4>
+            <p>
+              I checked the page's HTML source to see how well it could be indexed and how data could be extracted.
+            </p>
+            <p>
+              Container structure: product metadata sits inside
+              <b>&lt;div class="product-item-details"&gt;</b>.
+            </p>
+            <p>
+              Semantic hierarchy: the <b>&lt;h3&gt;</b> and <b>&lt;a class="product-item-link"&gt;</b> tags
+              are nested consistently, so Google's bot can read the full product pages.
+            </p>
+          </div>
+          <div class="cell">
+            <h4>Tactics</h4>
+            <p>
+              Used the identified HTML patterns to check whether DSA (Dynamic Search Ads) was feasible
+              and how accurate the headlines would be.
+            </p>
+            <p>
+              Proposed DSA to capture long tail queries automatically by scraping the audited semantic tags,
+              to cover 100% of SKUs.
+            </p>
+            <div class="code-note">&lt;div class="product-item-details"&gt; → &lt;h3&gt; → &lt;a class="product-item-link"&gt;</div>
+          </div>
+          <div class="cell">
+            <h4>Achievement</h4>
+            <p>
+              Showed that I can audit front-end structure to solve marketing bottlenecks and
+              indexing issues, not only optimize at the campaign level.
+            </p>
+          </div>
+        </div>
+
+        <div class="result">
+          <span class="rl">Result</span>
+          <span class="rv">100% SKU coverage</span>
+          <span class="rd">DSA was technically validated before launch</span>
+        </div>
+      </div>
+
+      <!-- CASE 5 -->
+      <div class="case-panel" id="c5">
+        <div class="case-top">
+          <h3>Hyper-local message leads</h3>
+          <span class="case-tag">Binrou Bakery / Local retail</span>
+        </div>
+        <p class="case-sub">Message Lead campaign for a local bakery, 50M VND per month, audience pool of about 900k.</p>
+
+        <div class="case-grid">
+          <div class="cell">
+            <h4>Situation</h4>
+            <p>A local bakery needed customers to message the shop. The audience pool was small (about 900k people), and cost per message started at 30k VND.</p>
+          </div>
+          <div class="cell">
+            <h4>Insight</h4>
+            <p>Part of the spend reached people outside the area the shop could serve, which raised CPM without adding customers.</p>
+            <p>The platform also spent the budget unevenly across ad sets.</p>
+          </div>
+          <div class="cell">
+            <h4>Tactics</h4>
+            <p>Adjusted the radius exclusions to remove areas that cost CPM but did not bring customers.</p>
+            <p>Fixed the uneven delivery with manual budget pacing.</p>
+          </div>
+          <div class="cell">
+            <h4>Achievement</h4>
+            <p>CPM fell by half, to about 20k VND on average. The campaign reached 1,972 messages, and cost per message fell from 30k to 21.7k VND.</p>
+          </div>
+        </div>
+
+        <div class="result">
+          <span class="rl">Result</span>
+          <span class="rv">-50% CPM</span>
+          <span class="rd">1,972 messages, cost per message from 30k down to 21.7k VND</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="sec-title">Roles and scope</h2>
+      </div>
+
+      <div class="reveal">
+        <div class="exp-item open">
+          <button class="exp-head" aria-expanded="true">
+            <div>
+              <div class="exp-role">Freelance Performance Marketing and User Acquisition</div>
+              <div class="exp-org">Self-employed, part-time alongside a full-time job</div>
+            </div>
+            <div class="exp-right">
+              <span class="exp-date">01/2026 - Present</span>
+              <span class="plus" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v15"/><path d="M5.5 13l6.5 6.5 6.5-6.5"/></svg></span>
+            </div>
+          </button>
+          <div class="exp-body">
+            <div>
+              <div class="exp-inner">
+                <p class="platforms">Platforms: Facebook, Google, TikTok, Apple Search Ads, Unity Ads</p>
+                <p class="exp-group">User Acquisition/App Performance (IAA, IAP, in-app event optimization)</p>
+                <ul>
+                  <li>
+                    <b>Ling Tutor (language learning app, US market, IAA):</b> reached <strong>70% D7 ROAS</strong> on in-app ad revenue
+                    with a budget of <strong>3,000 USD per month</strong> and growing, even with a brand-new <strong>TikTok</strong> account, no
+                    original creatives from the client and a low store rating. Structured campaigns by creative concept, with
+                    <strong>IAA revenue optimization</strong> and <strong>target ROAS D0</strong> bidding at 65% to 85%.
+                  </li>
+                  <li>
+                    <b>Galaxy Play (OTT subscription app, IAP):</b> ran App + Web for in-app subscription plans,
+                    and handled a sudden <strong>61.2%</strong> budget cut mid-campaign, from <strong>1.52B to 590M VND</strong>. Audited
+                    <strong>MMP</strong> data to split the budget by platform and OS: <strong>iOS on TikTok</strong>, <strong>Android on Meta</strong>, with campaigns also split by region (<strong>North and South</strong>). Kept
+                    <strong>gross revenue at 1.45B VND</strong>, brought in <strong>23,435 paying subscribers</strong> (App + Web) at a <strong>CAC of 25,185 VND</strong> per
+                    subscriber, and reduced <strong>overall CIR from 62.6% to 40.4%</strong>.
+                  </li>
+                  <li>
+                    <b>Bonboncar (car rental app, in-app event optimization: booking):</b> ran the app optimized for the in-app booking event, on a new ad account with a budget of
+                    <strong>190M VND</strong>. Set custom bid limits and tested several variants of <strong>Lead Form</strong> and <strong>Message Ads</strong>.
+                    Brought in <strong>226 verified in-app bookings</strong> at a <strong>CPR of about 314k</strong> (71M spend) and <strong>852 qualified
+                    message leads</strong> at a <strong>CPL of about 139.6k</strong> (119M spend).
+                  </li>
+                </ul>
+                <p class="exp-group">Lead generation (Message Lead)</p>
+                <ul>
+                  <li>
+                    <b>Binrou Bakery (local retail, Message Lead):</b> optimized a hyperlocal campaign
+                    with a 900k pool and a budget of <strong>50M VND per month</strong>. Adjusted the exclusion radius to cut wasted
+                    CPM and handled the platform's uneven budget delivery with manual pacing. <strong>Cut CPM by half</strong>
+                    (20k on average), reached <strong>1,972 messages</strong>, and lowered <strong>cost per message from 30k to 21.7k</strong>.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item open">
+          <button class="exp-head" aria-expanded="true">
+            <div>
+              <div class="exp-role">Game App Optimizer</div>
+              <div class="exp-org">Blue Media</div>
+            </div>
+            <div class="exp-right">
+              <span class="exp-date">08/2026 - 11/2026</span>
+              <span class="plus" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v15"/><path d="M5.5 13l6.5 6.5 6.5-6.5"/></svg></span>
+            </div>
+          </button>
+          <div class="exp-body">
+            <div>
+              <div class="exp-inner">
+                <p class="platforms">Platforms: AppLovin Axon, Moloco, Facebook, Google, TikTok, X (Twitter), VK</p>
+                <ul>
+                  <li><b>Client:</b> AeroSync, miHoYo, Bluepoch, IEC.</li>
+                  <li>
+                    <b>Direct client work:</b> main contact for clients on performance. Worked with
+                    the Account and BD teams to advise on account and performance issues.
+                  </li>
+                  <li>
+                    <b>Planning:</b> built monthly and weekly media plans from past performance data, or from
+                    feasibility estimates for new games with no data yet.
+                  </li>
+                  <li>
+                    <b>UA and creative optimization:</b> optimized daily toward <strong>CPV, CPI and D1/D7 ROAS</strong> goals for both
+                    <strong>IAP</strong> and <strong>IAA</strong> games, and made my own creatives for testing.
+                  </li>
+                  <li>
+                    <b>Main results:</b> WhileFun (AeroSync), a multi-game app, reached a <strong>blended CPI of $0.20</strong> in <strong>Indonesia</strong> on <strong>Facebook</strong> and <strong>TikTok</strong> by
+                    splitting campaigns into <strong>multi-game (MG)</strong> creatives that sell the app concept and <strong>single-game (SG)</strong> creatives for one game. Reverse: 1999 (Bluepoch) reached <strong>10% D1 ROAS</strong> and <strong>40% D7 ROAS</strong>
+                    on <strong>Moloco</strong> by controlling placements and blocking publishers that were wasting budget. IEC in <strong>Russia</strong> on <strong>Yandex Direct</strong>:
+                    Coffee Run Puzzle at <strong>CPI $0.27</strong> and Water Loop Puzzle at <strong>CPA $0.4</strong> for the Rewarded Ads event.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item open">
+          <button class="exp-head" aria-expanded="true">
+            <div>
+              <div class="exp-role">Media Planner (Executive)</div>
+              <div class="exp-org">I-DAC (Hakuhodo DY)</div>
+            </div>
+            <div class="exp-right">
+              <span class="exp-date">05/2025 - 01/2026</span>
+              <span class="plus" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v15"/><path d="M5.5 13l6.5 6.5 6.5-6.5"/></svg></span>
+            </div>
+          </button>
+          <div class="exp-body">
+            <div>
+              <div class="exp-inner">
+                <p class="platforms">Platforms: Facebook, Google, TikTok, Shopee Search Ads</p>
+                <ul>
+                  <li>
+                    <b>Client:</b> premium and multinational retail brands, including ACFC, Lacoste, LyN,
+                    Marimekko, Passiflores, Zoetis, JNTO, Thiên Long, Swanlake, Hal de Beauté.
+                  </li>
+                  <li>
+                    <b>Monthly planning:</b> built branding and performance strategies, balancing
+                    the client's goals and budget with the team's capacity to deliver.
+                  </li>
+                  <li>
+                    <b>Cross-team work:</b> worked with Account to give technical advice during
+                    planning and to solve each client's specific operational issues.
+                  </li>
+                  <li>
+                    <b>Performance optimization:</b> worked with the Optimization team on tactics for
+                    GMV growth and unit cost efficiency.
+                  </li>
+                  <li>
+                    <b>Main results in H2 2025:</b> Lacoste <strong>10.2 ROAS</strong>; LyN <strong>10.49% CIR</strong>; ACFC
+                    total account <strong>9.52% CIR</strong>; Hal de Beauté <strong>4.5 ROAS</strong> through <strong>Shopee</strong> and <strong>CPAS</strong>; Swan Lake <strong>5.0 ROAS</strong> through <strong>Shopee</strong>
+                    and <strong>CPAS</strong>; Zoetis reached <strong>1.8% CTR</strong> and <strong>link CPC of 2,500 VND</strong> through <strong>CPAS Traffic</strong>.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <button class="exp-head" aria-expanded="false">
+            <div>
+              <div class="exp-role">Digital Research Executive</div>
+              <div class="exp-org">N-Equals</div>
+            </div>
+            <div class="exp-right">
+              <span class="exp-date">06/2024 - 05/2025</span>
+              <span class="plus" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v15"/><path d="M5.5 13l6.5 6.5 6.5-6.5"/></svg></span>
+            </div>
+          </button>
+          <div class="exp-body">
+            <div>
+              <div class="exp-inner">
+                <p class="platforms">Platforms: Google Ads (Search)</p>
+                <ul>
+                  <li><b>Client:</b> MMR (China and UK), Kantar, Frost &amp; Sullivan, DeltaMV.</li>
+                  <li>
+                    <b>SEM lead form:</b> ran <strong>Google Search</strong> with <strong>lead form</strong> and <strong>broad match</strong>, and got <strong>8 B2B leads</strong> at a CPL of
+                    <strong>500,000 VND</strong> (average CPC 8,000 VND, conversion rate 1.60%).
+                  </li>
+                  <li>
+                    Designed interview guides and turned raw qualitative results into practical market entry
+                    and brand positioning frameworks.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <button class="exp-head" aria-expanded="false">
+            <div>
+              <div class="exp-role">Freelance and academic</div>
+              <div class="exp-org">FADO GO (2024), Independent Studies</div>
+            </div>
+            <div class="exp-right">
+              <span class="exp-date">09/2022 - 06/2024</span>
+              <span class="plus" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v15"/><path d="M5.5 13l6.5 6.5 6.5-6.5"/></svg></span>
+            </div>
+          </button>
+          <div class="exp-body">
+            <div>
+              <div class="exp-inner">
+                <p class="platforms">Platforms: PropellerAds, PopAds</p>
+                <ul>
+                  <li>
+                    <b>FADO GO (tech startup):</b> drove paid traffic through <strong>PropellerAds</strong> and <strong>PopAds</strong> to a landing
+                    page, and got <strong>24 sign-ups</strong> at <strong>2.50 USD</strong> per sign-up (landing page CTA button CTR
+                    0.50%, 0.50 USD per CTA click).
+                  </li>
+                  <li>
+                    Spent time preparing for an international Master's degree and studied research methods to build
+                    a strong base in analysis.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <button class="exp-head" aria-expanded="false">
+            <div>
+              <div class="exp-role">Qualitative Research Trainee</div>
+              <div class="exp-org">Fusion One</div>
+            </div>
+            <div class="exp-right">
+              <span class="exp-date">04/2022 - 09/2022</span>
+              <span class="plus" aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v15"/><path d="M5.5 13l6.5 6.5 6.5-6.5"/></svg></span>
+            </div>
+          </button>
+          <div class="exp-body">
+            <div>
+              <div class="exp-inner">
+                <ul>
+                  <li><b>Client:</b> Masan, BlueStone, Glico, Sabeco, Tân Hiệp Phát, Ogarlife.</li>
+                  <li>
+                    Co-moderated <strong>24 Focus Group sessions</strong> and turned qualitative data into a behavioral insight
+                    matrix, used directly as input for TVC storyboards that the client approved.
+                  </li>
+                  <li>
+                    Helped the project lead build pitch proposals, <strong>won 2 new clients</strong> and kept existing clients.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section class="section" id="clients" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="sec-title">Clients and platforms</h2>
+      </div>
+
+      <div class="client-lists reveal">
+        <div>
+          <h3 class="client-group">Performance</h3>
+          <ul class="client-list">
+            <li><span class="cname">Lacoste</span><span class="ctype">Fashion Retail</span></li>
+            <li><span class="cname">ACFC</span><span class="ctype">E-commerce</span></li>
+            <li><span class="cname">LyN</span><span class="ctype">Fashion Retail</span></li>
+            <li><span class="cname">Passiflores</span><span class="ctype">Fashion Retail</span></li>
+            <li><span class="cname">Marimekko</span><span class="ctype">Fashion Retail</span></li>
+            <li><span class="cname">AeroSync</span><span class="ctype">Mobile Game UA</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="client-group">Branding</h3>
+          <ul class="client-list">
+            <li><span class="cname">JNTO</span><span class="ctype">Travel</span></li>
+            <li><span class="cname">Own day</span><span class="ctype">Eyewear</span></li>
+            <li><span class="cname">Banana Republic</span><span class="ctype">Fashion Retail</span></li>
+            <li><span class="cname">Thiên Long (Colokit)</span><span class="ctype">Stationery</span></li>
+            <li><span class="cname">Zoetis</span><span class="ctype">Animal health</span></li>
+            <li><span class="cname">miHoYo</span><span class="ctype">Mobile Game</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="step-note reveal">
+        All figures in this portfolio have been approved for publication by Business Development and Account.
+      </p>
+      <div class="sub-block" id="stack">
+        <h3 class="sub-title reveal">Platforms and tools</h3>
+
+      <dl class="stack-table reveal">
+        <div>
+          <dt>Ad platforms</dt>
+          <dd>Meta Ads, Google Ads (Search, PMax, DSA), TikTok Ads, Apple Search Ads (ASA), AppLovin Axon and Moloco for mobile game UA, Unity Ads, Yandex Direct, X (Twitter), VK, PropellerAds, PopAds, Shopee Search Ads, CPAS.</dd>
+        </div>
+        <div>
+          <dt>Measurement and tracking</dt>
+          <dd>Google Tag Manager (GTM), Google Analytics 4 (GA4), Meta Pixel, TikTok Pixel, custom event tracking setup, MMP: AppsFlyer, Adjust, Airbridge.</dd>
+        </div>
+        <div>
+          <dt>Data and reporting</dt>
+          <dd>Google Looker Studio, advanced Excel (pivot tables, macros for budget tracking), SQL for data queries, front-end HTML audits for SEM and DSA.</dd>
+        </div>
+      </dl>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- TRY MY TOOL: built tools + calculators -->
+  <section class="section" id="lab" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2 class="sec-title">Try my tool</h2>
+      </div>
+      <p class="tools-intro reveal">
+        These tools show how I calculate and plan. They run fully in your browser,
+        with no install or login, and your data stays on your device.
+      </p>
+
+      <div class="group-tabs reveal" role="tablist" aria-label="Tool groups">
+        <button class="group-tab active" type="button" role="tab" id="tabBuilt" aria-controls="grpBuilt" aria-selected="true" data-group="grpBuilt">Planning tools</button>
+        <button class="group-tab" type="button" role="tab" id="tabCalc" aria-controls="grpCalc" aria-selected="false" data-group="grpCalc">Calculators</button>
+      </div>
+
+      <div class="tool-group active" id="grpBuilt" role="tabpanel" aria-labelledby="tabBuilt">
+        <div id="tools">
+          <h3 class="sub-title">Planning tools I use every day</h3>
+      <p class="tools-intro reveal">
+        I wrote these tools myself to handle tasks that standard software could not do.
+        They started from problems I met while planning and optimizing, and I then built them into
+        working tools. Stack: HTML, CSS, JavaScript.
+      </p>
+
+      <div class="tool-tabs reveal">
+        <button class="tool-tab active" data-tool="tool1">Campaign Structure Planner</button>
+        <button class="tool-tab" data-tool="tool2">Operational Hierarchy Dashboard</button>
+        <button class="tool-tab" data-tool="tool3">UA Command Center</button>
+      </div>
+
+      <dl class="tool-desc reveal" id="toolDesc">
+        <div data-for="tool1" class="active">
+          <dt>What it does</dt>
+          <dd>Splits the total budget by operating system, by audience (retargeting, prospecting and lookalike), and by the team running it, then names campaigns by the naming rules and exports a CSV.</dd>
+          <dt>When I use it</dt>
+          <dd>At the start of the month, to plan a multi-channel app, so I do not split budget and name campaigns by hand in Excel, and to avoid naming errors when several people run the account.</dd>
+        </div>
+        <div data-for="tool2">
+          <dt>What it does</dt>
+          <dd>Reads raw export files from Facebook and TikTok, combines them into total spend, subscribers, CAC and CPM, and compares the two platforms. The sample data also splits results by campaign type and by the team running it (in-house and agency).</dd>
+          <dt>When I use it</dt>
+          <dd>Daily reporting for a subscription app, to compare channels without merging numbers by hand from two platforms.</dd>
+        </div>
+        <div data-for="tool3">
+          <dt>What it does</dt>
+          <dd>A demo with simulated data of the real-time postback dashboard I use while running campaigns: installs, VIP plans, CAC by network, and automatic flags for networks with unusually high CAC.</dd>
+          <dt>When I use it</dt>
+          <dd>To track UA during the day, find networks that are wasting budget early, and move budget before the day ends.</dd>
+        </div>
+      </dl>
+
+      <!-- ===== TOOL 1: CAMPAIGN STRUCTURE PLANNER ===== -->
+      <div class="tool-panel active" id="tool1">
+        <div class="planner-top">
+          <!-- Financial tracker -->
+          <div class="tool-card">
+            <div class="tool-card-head">
+              <h3>Financial tracker</h3>
+            </div>
+            <div class="planner-fin">
+              <div class="field">
+                <label>Budget plan (VND)</label>
+                <input type="number" id="cpPlan" value="2094955915">
+              </div>
+              <div class="field">
+                <label>Budget used (VND)</label>
+                <input type="number" id="cpUsed" value="1250000000">
+              </div>
+            </div>
+            <div class="remain-row">
+              <span>Remaining</span>
+              <strong id="cpRemain">844,955,915</strong>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head"><span>Campaign budget splitter (OS)</span></div>
+              <input type="range" id="osSlider" min="0" max="100" value="20">
+              <div class="slider-vals">
+                <span>Android <b id="osA">20%</b></span>
+                <span>iOS <b id="osI">80%</b></span>
+              </div>
+              <div class="slider-vals">
+                <span id="osAv">168,991,183</span>
+                <span id="osIv">675,964,732</span>
+              </div>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head"><span>Audience budget splitter (RET / PROS and LAL)</span></div>
+              <input type="range" id="audSlider" min="0" max="100" value="60">
+              <div class="slider-vals">
+                <span>Retargeting <b id="audRet">60%</b></span>
+                <span>Prospecting and LAL <b id="audPros">40%</b></span>
+              </div>
+              <div class="slider-vals">
+                <span id="audRetV">506,973,549</span>
+                <span id="audProsV">337,982,366</span>
+              </div>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-head"><span>Team budget splitter (In-house / Agency)</span></div>
+              <input type="range" id="agSlider" min="0" max="100" value="80">
+              <div class="slider-vals">
+                <span>In-house <b id="agGp">80%</b></span>
+                <span>Agency <b id="agCos">20%</b></span>
+              </div>
+              <div class="slider-vals">
+                <span id="agGpV">675,964,732</span>
+                <span id="agCosV">168,991,183</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Setup campaign -->
+          <div class="tool-card">
+            <div class="tool-card-head">
+              <h3>Setup campaign</h3>
+            </div>
+            <div class="planner-fin">
+              <div class="field">
+                <label>OS</label>
+                <select id="cpOS">
+                  <option value="AND">Android</option>
+                  <option value="IOS">iOS</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Date</label>
+                <input type="text" id="cpDate" value="060326" maxlength="6">
+              </div>
+              <div class="field">
+                <label>Unit</label>
+                <select id="cpUnit">
+                  <option value="GP">In-house (GP)</option>
+                  <option value="AGENCY">Agency</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Channel</label>
+                <select id="cpChannel">
+                  <option value="FB">Facebook</option>
+                  <option value="TT">TikTok</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Objective</label>
+                <select id="cpObj">
+                  <option value="SUB">Purchase (SUB)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Audience</label>
+                <select id="cpAud">
+                  <option value="PROS">Prospecting</option>
+                  <option value="RET">Retargeting</option>
+                  <option value="LAL">Lookalike (LAL)</option>
+                  <option value="__custom">Custom (type your own)</option>
+                </select>
+                <input type="text" id="cpAudCustom" class="aud-custom" placeholder="Audience code, e.g. INT_GAMER" maxlength="24" aria-label="Custom audience code" hidden>
+              </div>
+            </div>
+
+            <div class="name-preview" id="cpNamePreview">AND_GP_FB_SUB_PROS_060326</div>
+
+            <div style="margin-top:18px">
+              <div class="tool-card-head" style="margin-bottom:12px">
+                <h3>Ad sets configuration</h3>
+              </div>
+              <div style="display:flex;gap:10px">
+                <input type="text" id="cpAdSetInput" placeholder="Ad set name">
+                <button class="btn btn-ghost" id="cpAddAdSet">Add</button>
+              </div>
+              <div id="cpAdSetList" style="margin-top:10px"></div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn" id="cpCreate">Create campaign</button>
+              <button class="btn btn-ghost" id="cpExport">Export CSV</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Operational map -->
+        <div class="tool-card" style="margin-top:16px">
+          <div class="tool-card-head">
+            <h3>Operational map</h3>
+            <button class="btn btn-ghost" id="cpClear" style="font-size:12px;padding:6px 12px">Clear table</button>
+          </div>
+          <div class="opmap" id="cpOpMap"></div>
+        </div>
+      </div>
+
+      <!-- ===== TOOL 2: OPERATIONAL HIERARCHY DASHBOARD ===== -->
+      <div class="tool-panel" id="tool2">
+        <div class="tool-card">
+          <div class="tool-card-head">
+            <h3>Input data</h3>
+            <button class="cta-btn" id="dashSample" type="button"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg><span>Load sample data</span></button>
+          </div>
+          <div class="dash-grid">
+            <label class="upload-zone" id="fbZone">
+              <div class="uz-label">Facebook export</div>
+              <div class="uz-name" id="fbName">FB_RAW.csv</div>
+              <input type="file" id="fbFile" accept=".csv">
+            </label>
+            <label class="upload-zone" id="ttZone">
+              <div class="uz-label">TikTok export</div>
+              <div class="uz-name" id="ttName">TikTok_RAW.csv</div>
+              <input type="file" id="ttFile" accept=".csv">
+            </label>
+          </div>
+
+          <div class="kpi-row" id="dashKpis" style="display:none">
+            <div class="kpi">
+              <div class="kl">Total spend</div>
+              <div class="kv" id="kpiSpend">0</div>
+            </div>
+            <div class="kpi">
+              <div class="kl">Subscribers</div>
+              <div class="kv" id="kpiSubs">0</div>
+            </div>
+            <div class="kpi">
+              <div class="kl">Avg CAC</div>
+              <div class="kv" id="kpiCac">0</div>
+            </div>
+            <div class="kpi">
+              <div class="kl">Avg CPM</div>
+              <div class="kv" id="kpiCpm">0</div>
+            </div>
+          </div>
+
+          <div id="dashChartWrap" style="display:none">
+            <div class="chart-title" id="dashBarsTitle">Spend by campaign type</div>
+            <div class="bar-chart" id="dashBars"></div>
+
+            <div class="chart-title" id="dashCompareTitle" style="margin-top:32px">In-house vs agency efficiency</div>
+            <table class="compare-table">
+              <thead>
+                <tr><th>Channel</th><th>Spend</th><th>Subs</th><th>CAC</th></tr>
+              </thead>
+              <tbody id="dashCompare"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== TOOL 3: UA COMMAND CENTER ===== -->
+      <div class="tool-panel" id="tool3">
+        <div class="cmd">
+          <div class="cmd-head">
+            <span class="cmd-title">Galaxy Play // UA Command Center</span>
+            <span class="cmd-status">
+              <span class="dot"></span>
+              <span id="cmdClock">LIVE</span>
+              <button class="btn btn-ghost" id="cmdPause">Pause</button>
+            </span>
+          </div>
+
+          <div class="cmd-grid">
+            <div>
+              <div class="cmd-title" style="margin-bottom:12px">Real-time conversion stream</div>
+              <table class="cmd-table">
+                <thead>
+                  <tr><th>Time</th><th>Network</th><th>Action</th><th>Platform</th><th>Cost</th></tr>
+                </thead>
+                <tbody id="cmdStream"></tbody>
+              </table>
+            </div>
+            <div>
+              <div class="cmd-title" style="margin-bottom:12px">Network performance</div>
+              <table class="cmd-table">
+                <thead>
+                  <tr><th>Network</th><th>Subs</th><th>CAC</th><th>Status</th></tr>
+                </thead>
+                <tbody id="cmdNetworks"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="cmd-stats">
+            <div class="cmd-stat">
+              <div class="sl">Total spend</div>
+              <div class="sv" id="cmdSpend">432.5M</div>
+            </div>
+            <div class="cmd-stat">
+              <div class="sl">App installs</div>
+              <div class="sv" id="cmdInstalls">28,410</div>
+            </div>
+            <div class="cmd-stat">
+              <div class="sl">VIP subscriptions</div>
+              <div class="sv" id="cmdVip">1,240</div>
+            </div>
+            <div class="cmd-stat">
+              <div class="sl">Blended CPI (spend ÷ install)</div>
+              <div class="sv" id="cmdCac">15,222</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cmd" style="margin-top:16px">
+          <div class="cmd-head">
+            <span class="cmd-title">Acquisition velocity (buyers per minute)</span>
+          </div>
+          <div class="velocity-wrap">
+            <canvas id="velocityChart" role="img" aria-label="Chart of buyers per minute"></canvas>
+          </div>
+        </div>
+      </div>
+
+        </div>
+      </div>
+
+      <div class="tool-group" id="grpCalc" role="tabpanel" aria-labelledby="tabCalc">
+        <h3 class="sub-title">Calculators</h3>
+        <p class="tools-intro">
+          Six tools: ROI/ROAS calculation, significance testing for A/B tests, funnel diagnosis, an
+          LTV &amp; break-even model that uses the same formulas as the IAA media plan I run, an IAP &amp; hybrid tool
+          for games that earn from in-app purchases, and a campaign data analyzer. The numbers are filled in so
+          you can see results right away. You can change them as you like.
+        </p>
+      <div class="lab-grid">
+
+        <!-- ROI CALCULATOR -->
+        <div class="tool-card reveal" id="roiCard">
+          <div class="tool-card-head">
+            <h3>ROI / ROAS calculator</h3>
+            <span class="lab-note">Runs on your device</span>
+          </div>
+          <details class="how" id="how-roiCard">
+            <summary>How this tool works</summary>
+            <div class="how-body">
+            <h4>Inputs</h4>
+            <p>Budget, CPC, conversion rate (CVR), average order value (AOV) and gross margin.</p>
+            <h4>How it calculates</h4>
+            <ol>
+              <li><b>Clicks</b> = Budget ÷ CPC</li>
+              <li><b>Conversions</b> = Clicks × CVR</li>
+              <li><b>Revenue</b> = Conversions × AOV</li>
+              <li><b>ROAS</b> = Revenue ÷ Budget</li>
+              <li><b>Net profit</b> = Revenue × Margin − Budget</li>
+              <li><b>Break-even ROAS</b> = 100 ÷ Margin (%). With a 55% margin, you need a ROAS of 1.82 to break even.</li>
+            </ol>
+            <h4>Reading the result</h4>
+            <p>If ROAS is at or above break-even, the result box turns green and shows the net profit. Below that level, the tool shows three ways to fix it: raise AOV, raise CVR or lower CPC. Negative numbers, or CVR and margin above 100%, are blocked with a warning.</p>
+            <h4>Assumptions</h4>
+            <p>CPC and CVR stay the same when the budget increases (in practice, CPC often rises when you scale). Profit is after cost of goods, before other operating costs.</p>
+            </div>
+          </details>
+          <div class="planner-fin">
+            <div class="field">
+              <label for="roiBudget">Budget (VND)</label>
+              <input type="number" id="roiBudget" value="116000000" min="0" step="1000000">
+            </div>
+            <div class="field">
+              <label for="roiCpc">Average CPC (VND)</label>
+              <input type="number" id="roiCpc" value="3500" min="0" step="100">
+            </div>
+            <div class="field">
+              <label for="roiCvr">Conversion rate (%)</label>
+              <input type="number" id="roiCvr" value="2.4" min="0" max="100" step="0.1">
+            </div>
+            <div class="field">
+              <label for="roiAov">Average order value, AOV (VND)</label>
+              <input type="number" id="roiAov" value="1850000" min="0" step="10000">
+            </div>
+            <div class="field">
+              <label for="roiMargin">Gross margin (%)</label>
+              <input type="number" id="roiMargin" value="55" min="0" max="100" step="1">
+            </div>
+          </div>
+          <div class="kpi-row lab-kpis">
+            <div class="kpi"><div class="kl">Clicks</div><div class="kv" id="roiClicks">-</div></div>
+            <div class="kpi"><div class="kl">Conversions</div><div class="kv" id="roiConvs">-</div></div>
+            <div class="kpi"><div class="kl">Revenue</div><div class="kv" id="roiRevenue">-</div></div>
+            <div class="kpi"><div class="kl">ROAS</div><div class="kv" id="roiRoas">-</div></div>
+            <div class="kpi"><div class="kl">Net profit</div><div class="kv" id="roiProfit">-</div></div>
+            <div class="kpi"><div class="kl">Break-even ROAS</div><div class="kv" id="roiBreakeven">-</div></div>
+          </div>
+          <div class="roi-verdict" id="roiVerdict"></div>
+        </div>
+
+        <!-- A/B SIGNIFICANCE -->
+        <div class="tool-card reveal ab-card" id="abCard">
+          <div class="tool-card-head">
+            <h3>A/B Test Significance</h3>
+            <span class="lab-note">Sample numbers filled in, edit as you like</span>
+          </div>
+          <details class="how" id="how-abCard">
+            <summary>How this tool works</summary>
+            <div class="how-body">
+            <h4>Inputs</h4>
+            <p>Visitors and conversions for group A (control) and group B (variant), and the confidence level you want to use.</p>
+            <h4>How it calculates: z-test for two proportions</h4>
+            <ol>
+              <li><b>CVR</b> for each group = Conversions ÷ Visitors</li>
+              <li><b>Uplift</b> = (CVR<sub>B</sub> − CVR<sub>A</sub>) ÷ CVR<sub>A</sub></li>
+              <li><b>Pooled rate</b> p = (X<sub>A</sub> + X<sub>B</sub>) ÷ (N<sub>A</sub> + N<sub>B</sub>)</li>
+              <li><b>Standard error</b> SE = √[p × (1 − p) × (1/N<sub>A</sub> + 1/N<sub>B</sub>)]</li>
+              <li><b>z-score</b> = CVR difference between the two groups ÷ standard error</li>
+              <li><b>Two-sided p-value</b> = 2 × (1 − Φ(|Z|)), where Φ is the standard normal distribution, calculated with the Abramowitz-Stegun approximation of the erf function.</li>
+            </ol>
+            <h4>Reading the result</h4>
+            <p>If the p-value is smaller than 1 − confidence level (0.05 at 95%), the difference is significant: a positive uplift means B wins, and a negative one means B loses. Otherwise there is not enough evidence yet, so keep the test running. Default numbers: 12,000 visitors per group, CVR 3.0% vs. 3.6%, uplift +20%.</p>
+            <h4>Error checks</h4>
+            <p>If conversions are higher than visitors, or a group has fewer than 1,000 visitors or fewer than 5 conversions, the tool only shows a warning and gives no conclusion. The test assumes the two groups are independent and the sample size is fixed in advance. Checking results midway and stopping early makes the p-value less reliable.</p>
+            </div>
+          </details>
+          <div class="ab-grid">
+            <div class="ab-col">
+              <div class="ab-col-title">Control A</div>
+              <div class="field">
+                <label for="abN1">Visitors</label>
+                <input type="number" id="abN1" min="0" step="100">
+              </div>
+              <div class="field">
+                <label for="abX1">Conversions</label>
+                <input type="number" id="abX1" min="0" step="1">
+              </div>
+              <div class="ab-rate"><span>CVR</span><b id="abR1">-</b></div>
+            </div>
+            <div class="ab-col">
+              <div class="ab-col-title">Variant B</div>
+              <div class="field">
+                <label for="abN2">Visitors</label>
+                <input type="number" id="abN2" min="0" step="100">
+              </div>
+              <div class="field">
+                <label for="abX2">Conversions</label>
+                <input type="number" id="abX2" min="0" step="1">
+              </div>
+              <div class="ab-rate"><span>CVR</span><b id="abR2">-</b></div>
+            </div>
+          </div>
+          <div class="field ab-conf">
+            <label for="abConf">Required confidence level</label>
+            <select id="abConf">
+              <option value="0.9">90%</option>
+              <option value="0.95" selected>95%</option>
+              <option value="0.99">99%</option>
+            </select>
+          </div>
+          <div class="kpi-row lab-kpis">
+            <div class="kpi"><div class="kl">Uplift</div><div class="kv" id="abUplift">-</div></div>
+            <div class="kpi"><div class="kl">Z-score</div><div class="kv" id="abZ">-</div></div>
+            <div class="kpi"><div class="kl">p-value</div><div class="kv" id="abP">-</div></div>
+          </div>
+          <div class="roi-verdict" id="abVerdict"></div>
+        </div>
+
+        <!-- FUNNEL DIAGNOSTIC -->
+        <div class="tool-card reveal" id="funnelCard">
+          <div class="tool-card-head">
+            <h3>Funnel Diagnostic</h3>
+            <span class="lab-note">Sample numbers filled in, edit as you like</span>
+          </div>
+          <details class="how" id="how-funnelCard">
+            <summary>How this tool works</summary>
+            <div class="how-body">
+            <h4>Inputs</h4>
+            <p>Counts for 5 steps: Impressions, Clicks, Add to cart, Checkout, Purchase.</p>
+            <h4>How it calculates</h4>
+            <ol>
+              <li><b>Rate for each step</b> = Next step ÷ Previous step</li>
+              <li>Compare each rate with an <b>e-commerce benchmark</b>: CTR 2%, Click to Add to cart 10%, Add to cart to Checkout 45%, Checkout to Purchase 60%.</li>
+              <li><b>Bottleneck</b> = the step with the lowest ratio (actual ÷ benchmark), not the step with the lowest rate. A 2% CTR is always the smallest number in the funnel but is completely normal, so an absolute comparison would always wrongly blame the creative.</li>
+              <li><b>End-to-end conversion</b> = Purchase ÷ Impressions</li>
+            </ol>
+            <h4>Reading the result</h4>
+            <p>The bottleneck step is shown in red, with a fix for that specific step: creative and targeting, landing page, cart friction, or trust and payment. The default numbers are set to show a bottleneck at Add to cart to Checkout (30% vs. a 45% benchmark), even though CTR is the lowest rate. If a step is larger than the step before it, the tool warns you to check the input.</p>
+            <h4>Assumptions</h4>
+            <p>The benchmarks are the levels I use for a quick e-commerce check. Other industries need their own benchmarks.</p>
+            </div>
+          </details>
+          <div class="funnel-inputs">
+            <div class="field"><label for="fnImp">Impressions</label><input type="number" id="fnImp" min="0" step="1000"></div>
+            <div class="field"><label for="fnClicks">Clicks</label><input type="number" id="fnClicks" min="0" step="100"></div>
+            <div class="field"><label for="fnAtc">Add to cart</label><input type="number" id="fnAtc" min="0" step="10"></div>
+            <div class="field"><label for="fnCheckout">Checkout</label><input type="number" id="fnCheckout" min="0" step="10"></div>
+            <div class="field"><label for="fnPurchase">Purchase</label><input type="number" id="fnPurchase" min="0" step="1"></div>
+          </div>
+          <div class="funnel-rows" id="funnelRows"></div>
+          <div class="roi-verdict" id="funnelVerdict"></div>
+        </div>
+
+        <!-- CAMPAIGN DATA ANALYZER -->
+        <div class="tool-card reveal" id="csvCard">
+          <div class="tool-card-head">
+            <h3>Campaign data analyzer</h3>
+            <div class="head-btns">
+              <button class="cta-btn" id="labRegen" type="button"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path></svg><span>Generate new data</span></button>
+              <label class="mini-upload" for="labFile">Upload CSV</label>
+            </div>
+          </div>
+          <details class="how" id="how-csvCard">
+            <summary>How this tool works</summary>
+            <div class="how-body">
+            <h4>Inputs</h4>
+            <p>By default, it uses 6 to 8 simulated campaigns generated randomly on your device (ROAS for each campaign between 1.4 and 5.0). You can upload a real CSV export from Facebook, TikTok or Google Ads.</p>
+            <h4>How it reads the file</h4>
+            <ol>
+              <li>Detects the separator automatically: comma, semicolon or tab.</li>
+              <li>Detects columns by name, in both English and Vietnamese: spend, impressions, clicks, conversions, revenue, and one column to group by (campaign, ad set, channel or date). A spend column is required.</li>
+              <li>Skips columns that are already rates (CTR, CPC, CPM, ROAS, %, averages), because adding rates together gives wrong numbers.</li>
+              <li>Reads both the Vietnamese number format (1.234.567) and the US format (1,234,567).</li>
+            </ol>
+            <h4>How it calculates</h4>
+            <p>Adds up totals first and then divides, so metrics are weighted by spend: <b>CPA</b> = Total spend ÷ Total conversions, <b>CTR</b> = Total clicks ÷ Total impressions, <b>CPC</b> = Total spend ÷ Total clicks, <b>ROAS</b> = Total revenue ÷ Total spend. The chart shows the 8 groups with the highest spend. The comment line names the group with the lowest CPA.</p>
+            <h4>Limits</h4>
+            <p>No currency conversion. Groups with no conversions have no CPA. Data is processed only in your browser and is not sent anywhere.</p>
+            </div>
+          </details>
+          <input type="file" id="labFile" accept=".csv,text/csv" hidden>
+          <p class="csv-src" id="labSrc"></p>
+          <div class="kpi-row lab-kpis" id="labKpis" hidden>
+            <div class="kpi"><div class="kl">Spend</div><div class="kv" id="labSpend">-</div></div>
+            <div class="kpi"><div class="kl">Conversions</div><div class="kv" id="labConvs">-</div></div>
+            <div class="kpi"><div class="kl">CPA</div><div class="kv" id="labCpa">-</div></div>
+            <div class="kpi"><div class="kl">CTR</div><div class="kv" id="labCtr">-</div></div>
+            <div class="kpi"><div class="kl">CPC</div><div class="kv" id="labCpc">-</div></div>
+            <div class="kpi"><div class="kl">ROAS</div><div class="kv" id="labRoas">-</div></div>
+          </div>
+          <div id="labCharts" hidden>
+            <div class="chart-title">Spend by group</div>
+            <div class="bar-chart" id="labBars"></div>
+            <div class="chart-title" style="margin-top:26px">Top groups by spend</div>
+            <div class="table-scroll">
+              <table class="compare-table">
+                <thead>
+                  <tr><th id="labDimTh">Group</th><th>Spend</th><th>Clicks</th><th>Conv.</th><th>CPA</th></tr>
+                </thead>
+                <tbody id="labTable"></tbody>
+              </table>
+            </div>
+          </div>
+          <p class="lab-comment" id="labComment" hidden></p>
+        </div>
+
+        <!-- LTV & BREAK-EVEN (IAA MODEL) -->
+        <div class="tool-card reveal ltv-card" id="ltvCard">
+          <div class="tool-card-head">
+            <h3>LTV &amp; Break-Even, IAA model</h3>
+            <div class="ltv-tabs">
+              <button class="ltv-tab active" type="button" data-ltv="ltvBucket">LTV day 30 to 120</button>
+              <button class="ltv-tab" type="button" data-ltv="ltvPlan">Media plan ROAS</button>
+            </div>
+          </div>
+          <details class="how" id="how-ltvCard">
+            <summary>How this tool works</summary>
+            <div class="how-body">
+            <h4>LTV day 30 to 120 tab</h4>
+            <p><b>Inputs:</b> retention D1, D3, D7, D14, D30, impressions per DAU per day, eCPM.</p>
+            <ol>
+              <li><b>Revenue per active user per day</b> = Imp/DAU × eCPM ÷ 1000</li>
+              <li>Splits 120 days into <b>7 buckets</b>: D1-3 (3 days), D4-7 (4), D8-14 (7), D15-30 (16), then D31-60, D61-90, D91-120 (30 days each).</li>
+              <li><b>Average retention per bucket</b> = average of the start and end points, for example D1-3 = (D1 + D3) ÷ 2.</li>
+              <li>There is no data after D30, so the tool uses a preset curve: the D31-60 bucket takes the average of 50% and 25% of the D30 level, and each later bucket keeps falling at the same rate.</li>
+              <li><b>Bucket revenue</b> = Avg retention × Days × Revenue/user/day. These add up to <b>LTV D30, D60, D90, D120</b>.</li>
+              <li><b>LTV D120 = maximum CPI to break even</b> within 120 days. If you pay more, you do not pay back. If you pay less, the difference is your safety margin.</li>
+            </ol>
+            <h4>Media plan tab</h4>
+            <p><b>Inputs:</b> budget, CPI, retention D1, D7, D30, lifespan, Imp/DAU, eCPM.</p>
+            <ol>
+              <li><b>Installs</b> = Budget ÷ CPI</li>
+              <li>D3 and D14 are linearly interpolated (D3 from D1-D7, D14 from D7-D30), so the tool uses the same 7 buckets as the LTV tab and the two tabs always match.</li>
+              <li><b>User-days per install</b> = Σ Avg retention × Days, counted only up to the end of the lifespan (max 120 days).</li>
+              <li><b>Revenue per install</b> = User-days × Imp/DAU × eCPM ÷ 1000; <b>Est. Revenue</b> = Installs × Revenue per install.</li>
+              <li><b>Avg DAU</b> = Installs × User-days ÷ Lifespan; <b>Daily Revenue</b> = Avg DAU × Revenue/user/day.</li>
+              <li><b>ROAS</b> = Est. Revenue ÷ Budget; <b>Break-even CPI</b> = Revenue per install.</li>
+            </ol>
+            <h4>Reading the result and assumptions</h4>
+            <p>A ROAS of 1 or higher means payback within the lifespan. Below 1, the tool shows how much each install is short and two ways to fix it: raise eCPM or Imp/DAU, or negotiate a lower CPI. The model does not count install day D0, keeps eCPM fixed over time, and retention after D30 is an assumption.</p>
+            </div>
+          </details>
+
+          <div class="ltv-panel active" id="ltvBucket">
+            <p class="ltv-desc">
+              A 7-bucket retention model, with the same formulas as the IAA media plan (US market) I
+              run: revenue per bucket = average retention × days × Imp/DAU ×
+              eCPM ÷ 1000, added up into LTV D30 / D60 / D90 / D120 per install.
+            </p>
+            <div class="ltv-fin">
+              <div class="field"><label for="ltvD1">D1 Retention (%)</label><input type="number" id="ltvD1" value="35" min="0" max="100" step="1"></div>
+              <div class="field"><label for="ltvD3">D3 Retention (%)</label><input type="number" id="ltvD3" value="22" min="0" max="100" step="1"></div>
+              <div class="field"><label for="ltvD7">D7 Retention (%)</label><input type="number" id="ltvD7" value="15" min="0" max="100" step="1"></div>
+              <div class="field"><label for="ltvD14">D14 Retention (%)</label><input type="number" id="ltvD14" value="10" min="0" max="100" step="1"></div>
+              <div class="field"><label for="ltvD30">D30 Retention (%)</label><input type="number" id="ltvD30" value="7" min="0" max="100" step="1"></div>
+              <div class="field"><label for="ltvImp">Imp / DAU / day</label><input type="number" id="ltvImp" value="6" min="0" step="1"></div>
+              <div class="field"><label for="ltvEcpm">eCPM blended ($)</label><input type="number" id="ltvEcpm" value="13.5" min="0" step="0.5"></div>
+            </div>
+            <div class="code-note">LTV = Σ (Avg Ret × Days × Imp/DAU × eCPM ÷ 1000); D31+ buckets repeat the 0.5× → 0.25× decay</div>
+            <div class="kpi-row lab-kpis">
+              <div class="kpi"><div class="kl">LTV D30 / install</div><div class="kv" id="ltvK30">-</div></div>
+              <div class="kpi"><div class="kl">LTV D60 / install</div><div class="kv" id="ltvK60">-</div></div>
+              <div class="kpi"><div class="kl">LTV D90 / install</div><div class="kv" id="ltvK90">-</div></div>
+              <div class="kpi"><div class="kl">LTV D120 / install</div><div class="kv" id="ltvK120">-</div></div>
+              <div class="kpi"><div class="kl">Break-even CPI ($)</div><div class="kv" id="ltvBeCpi">-</div></div>
+            </div>
+            <div class="table-scroll">
+              <table class="compare-table ltv-table">
+                <thead>
+                  <tr><th>Bucket</th><th>Days</th><th>Avg Ret.</th><th>Rev / install</th><th>Cumulative</th><th>% LTV120</th></tr>
+                </thead>
+                <tbody id="ltvBody"></tbody>
+              </table>
+            </div>
+            <div class="roi-verdict" id="ltvVerdict"></div>
+          </div>
+
+          <div class="ltv-panel" id="ltvPlan">
+            <p class="ltv-desc">
+              Calculation chain from my media plan sheet: Budget → Installs → Avg DAU (retention falls over
+              the same 7 buckets as the LTV tab) → Daily Revenue → Est. Revenue → ROAS. Change the inputs to model your own
+              user acquisition scenario.
+            </p>
+            <div class="ltv-fin">
+              <div class="field"><label for="ltpBudget">Budget (USD)</label><input type="number" id="ltpBudget" value="7500" min="0" step="500"></div>
+              <div class="field"><label for="ltpCpi">CPI blended ($)</label><input type="number" id="ltpCpi" value="2.5" min="0" step="0.1"></div>
+              <div class="field"><label for="ltpD1">D1 Retention (%)</label><input type="number" id="ltpD1" value="38" min="0" max="100" step="1"></div>
+              <div class="field"><label for="ltpD7">D7 Retention (%)</label><input type="number" id="ltpD7" value="18" min="0" max="100" step="1"></div>
+              <div class="field"><label for="ltpD30">D30 Retention (%)</label><input type="number" id="ltpD30" value="9" min="0" max="100" step="1"></div>
+              <div class="field"><label for="ltpLife">Lifespan (days)</label><input type="number" id="ltpLife" value="45" min="1" step="1"></div>
+              <div class="field"><label for="ltpImp">Imp / DAU / day</label><input type="number" id="ltpImp" value="7" min="0" step="1"></div>
+              <div class="field"><label for="ltpEcpm">eCPM blended ($)</label><input type="number" id="ltpEcpm" value="15" min="0" step="0.5"></div>
+            </div>
+            <div class="code-note">Installs = Budget÷CPI; AvgDAU = Installs × Σ(Ret × Days) ÷ Lifespan; Daily Rev = AvgDAU × Imp × eCPM÷1000; Est. Rev = Daily × Lifespan; ROAS = Est. Rev ÷ Budget</div>
+            <div class="kpi-row lab-kpis">
+              <div class="kpi"><div class="kl">Installs</div><div class="kv" id="ltpInstalls">-</div></div>
+              <div class="kpi"><div class="kl">Avg DAU</div><div class="kv" id="ltpDau">-</div></div>
+              <div class="kpi"><div class="kl">Daily Revenue</div><div class="kv" id="ltpDaily">-</div></div>
+              <div class="kpi"><div class="kl">Est. Revenue</div><div class="kv" id="ltpEst">-</div></div>
+              <div class="kpi"><div class="kl">ROAS</div><div class="kv" id="ltpRoas">-</div></div>
+              <div class="kpi"><div class="kl">Break-even CPI ($)</div><div class="kv" id="ltpBe">-</div></div>
+            </div>
+            <div class="roi-verdict" id="ltpVerdict"></div>
+          </div>
+        </div>
+
+        <!-- IAP & HYBRID (IAP MODEL) -->
+        <div class="tool-card reveal ltv-card" id="iapCard">
+          <div class="tool-card-head">
+            <h3>IAP &amp; Hybrid, LTV model</h3>
+            <div class="ltv-tabs">
+              <button class="ltv-tab active" type="button" data-ltv="iapLtv">IAP LTV day 30 to 120</button>
+              <button class="ltv-tab" type="button" data-ltv="iapPlan">Hybrid plan ROAS</button>
+            </div>
+          </div>
+          <details class="how" id="how-iapCard">
+            <summary>How this tool works</summary>
+            <div class="how-body">
+            <h4>IAP LTV day 30 to 120 tab</h4>
+            <p><b>Inputs:</b> retention D1, D3, D7, D14, D30, payer rate on DAU, spend per payer per day.</p>
+            <ol>
+              <li><b>ARPDAU IAP (net)</b> = Payer% × Spend/payer/day × (1 − 30% store fee)</li>
+              <li>Uses the same <b>7 retention buckets</b> as the IAA tool: D1-3, D4-7, D8-14, D15-30, then three 30-day buckets with a preset curve after D30.</li>
+              <li><b>Bucket revenue</b> = Avg retention × Days × ARPDAU IAP. These add up to <b>LTV IAP D30, D60, D90, D120</b>.</li>
+              <li><b>LTV IAP D120</b> is the maximum CPI if the game earns only from IAP. For a hybrid game, add the IAA LTV from the IAA tool.</li>
+            </ol>
+            <h4>Hybrid plan tab</h4>
+            <p><b>Inputs:</b> the same as the IAA media plan, plus payer% and spend per payer.</p>
+            <ol>
+              <li><b>Revenue per user per day</b> = Imp × eCPM ÷ 1000 + ARPDAU IAP (net)</li>
+              <li>Installs, user-days, Avg DAU, Est. Revenue, ROAS and Break-even CPI are calculated the same way as in the Media plan tab of the IAA tool.</li>
+              <li>Separates IAP revenue to show <b>what % of total revenue comes from IAP</b>.</li>
+            </ol>
+            <h4>Reading the result and assumptions</h4>
+            <p>If ROAS is below 1, the tool shows how much each install is short and three ways to fix it: raise payer conversion with an early-game offer, raise spend per payer with value packs, or negotiate a lower CPI. The store fee is the standard 30% (small developers may pay only 15%). Payer% and spend stay fixed over time, while in practice most payers convert early in the user lifecycle.</p>
+            </div>
+          </details>
+
+          <div class="ltv-panel active" id="iapLtv">
+            <p class="ltv-desc">
+              The same 7-bucket retention model as the IAA tool, but the revenue source is IAP:
+              ARPDAU(IAP) = payer rate on DAU × spend per payer per day, after the 30% store fee. The last two
+              fields are the two numbers I always ask the developer for before I plan user acquisition for an IAP game.
+            </p>
+            <div class="ltv-fin">
+              <div class="field"><label for="iapD1">D1 Retention (%)</label><input type="number" id="iapD1" value="35" min="0" max="100" step="1"></div>
+              <div class="field"><label for="iapD3">D3 Retention (%)</label><input type="number" id="iapD3" value="22" min="0" max="100" step="1"></div>
+              <div class="field"><label for="iapD7">D7 Retention (%)</label><input type="number" id="iapD7" value="15" min="0" max="100" step="1"></div>
+              <div class="field"><label for="iapD14">D14 Retention (%)</label><input type="number" id="iapD14" value="10" min="0" max="100" step="1"></div>
+              <div class="field"><label for="iapD30">D30 Retention (%)</label><input type="number" id="iapD30" value="7" min="0" max="100" step="1"></div>
+              <div class="field"><label for="iapPayer">Payers on DAU (%)</label><input type="number" id="iapPayer" value="2" min="0" max="100" step="0.1"></div>
+              <div class="field"><label for="iapSpend">Spend / payer / day ($)</label><input type="number" id="iapSpend" value="0.55" min="0" step="0.05"></div>
+            </div>
+            <div class="code-note">ARPDAU(IAP) = Payer% × Spend/payer/day × 0.7 (after store fee); LTV = Σ (Avg Ret × Days × ARPDAU_IAP); D31+ buckets repeat the 0.5× → 0.25× decay</div>
+            <div class="kpi-row lab-kpis">
+              <div class="kpi"><div class="kl">IAP ARPDAU</div><div class="kv" id="iapArp">-</div></div>
+              <div class="kpi"><div class="kl">LTV D30 / install</div><div class="kv" id="iapK30">-</div></div>
+              <div class="kpi"><div class="kl">LTV D60 / install</div><div class="kv" id="iapK60">-</div></div>
+              <div class="kpi"><div class="kl">LTV D90 / install</div><div class="kv" id="iapK90">-</div></div>
+              <div class="kpi"><div class="kl">LTV D120 / install</div><div class="kv" id="iapK120">-</div></div>
+              <div class="kpi"><div class="kl">Break-even CPI ($)</div><div class="kv" id="iapBeCpi">-</div></div>
+            </div>
+            <div class="table-scroll">
+              <table class="compare-table ltv-table">
+                <thead>
+                  <tr><th>Bucket</th><th>Days</th><th>Avg Ret.</th><th>Rev IAP / install</th><th>Cumulative</th><th>% LTV120</th></tr>
+                </thead>
+                <tbody id="iapBody"></tbody>
+              </table>
+            </div>
+            <div class="roi-verdict" id="iapVerdict"></div>
+          </div>
+
+          <div class="ltv-panel" id="iapPlan">
+            <p class="ltv-desc">
+              The media plan chain extended for hybrid games: Daily Revenue = DAU × (Imp × eCPM ÷ 1000
+              + ARPDAU_IAP). Enter budget and CPI to see total ROAS when both ads and in-app
+              purchases bring in revenue. It uses the same formulas as my IAA plan sheet,
+              plus an IAP line.
+            </p>
+            <div class="ltv-fin">
+              <div class="field"><label for="ibBudget">Budget (USD)</label><input type="number" id="ibBudget" value="7500" min="0" step="500"></div>
+              <div class="field"><label for="ibCpi">CPI blended ($)</label><input type="number" id="ibCpi" value="2.5" min="0" step="0.1"></div>
+              <div class="field"><label for="ibD1">D1 Retention (%)</label><input type="number" id="ibD1" value="38" min="0" max="100" step="1"></div>
+              <div class="field"><label for="ibD7">D7 Retention (%)</label><input type="number" id="ibD7" value="18" min="0" max="100" step="1"></div>
+              <div class="field"><label for="ibD30">D30 Retention (%)</label><input type="number" id="ibD30" value="9" min="0" max="100" step="1"></div>
+              <div class="field"><label for="ibLife">Lifespan (days)</label><input type="number" id="ibLife" value="45" min="1" step="1"></div>
+              <div class="field"><label for="ibImp">Imp / DAU / day</label><input type="number" id="ibImp" value="7" min="0" step="1"></div>
+              <div class="field"><label for="ibEcpm">eCPM blended ($)</label><input type="number" id="ibEcpm" value="15" min="0" step="0.5"></div>
+              <div class="field"><label for="ibPayer">Payers on DAU (%)</label><input type="number" id="ibPayer" value="2" min="0" max="100" step="0.1"></div>
+              <div class="field"><label for="ibSpend">Spend / payer / day ($)</label><input type="number" id="ibSpend" value="0.55" min="0" step="0.05"></div>
+            </div>
+            <div class="code-note">Installs = Budget÷CPI; Daily Rev = AvgDAU × (Imp×eCPM÷1000 + Payer%×Spend×0.7); Est. Rev = Daily × Lifespan; ROAS = Est. Rev ÷ Budget</div>
+            <div class="kpi-row lab-kpis">
+              <div class="kpi"><div class="kl">Installs</div><div class="kv" id="ibInstalls">-</div></div>
+              <div class="kpi"><div class="kl">Avg DAU</div><div class="kv" id="ibDau">-</div></div>
+              <div class="kpi"><div class="kl">Daily Revenue (hybrid)</div><div class="kv" id="ibDaily">-</div></div>
+              <div class="kpi"><div class="kl">Est. Revenue</div><div class="kv" id="ibEst">-</div></div>
+              <div class="kpi"><div class="kl">ROAS</div><div class="kv" id="ibRoas">-</div></div>
+              <div class="kpi"><div class="kl">Break-even CPI ($)</div><div class="kv" id="ibBe">-</div></div>
+            </div>
+            <div class="roi-verdict" id="ibVerdict"></div>
+          </div>
+        </div>
+
+      </div>
+
+      </div>
+
+      <div class="btn-row reveal">
+        <button class="btn" id="printPdf" type="button">Download PDF profile</button>
+        <span class="pdf-hint">Your browser opens the print dialog. Choose “Save as PDF” to get a profile with key metrics, case studies and experience.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2 class="reveal">Talk to me about your goals and budget</h2>
+      <p class="reveal">
+        If you need someone who reads the data before planning, and who fixes performance problems
+        at the root cause, I am happy to talk.
+      </p>
+      <div class="contact-links reveal">
+        <a href="mailto:hieuthong.workmail@gmail.com">hieuthong.workmail@gmail.com</a>
+        <a href="tel:+84826057370">(+84) 826 057 370</a>
+        <span>Ho Chi Minh City, Viet Nam</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>Ho Dac Hieu Thong, Performance Marketer</span>
+    <span>Updated 2026</span>
+  </div>
+</footer>
+
+<!-- CHAT Q&A WIDGET -->
+<button class="chat-fab" id="chatFab" type="button" aria-haspopup="dialog" aria-controls="chatPanel">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+  <span>Quick questions</span>
+</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="Ask about my case studies">
+  <div class="chat-head">
+    <div>
+      <div class="chat-title">Ask about my case studies</div>
+      <div class="chat-sub">Answers come from the data on this site. No login needed.</div>
+    </div>
+    <button class="chat-close" id="chatClose" type="button" aria-label="Close">×</button>
+  </div>
+  <div class="chat-body" id="chatBody" aria-live="polite"></div>
+  <div class="chat-chips" id="chatChips"></div>
+  <form class="chat-input" id="chatForm">
+    <input type="text" id="chatText" placeholder="Example: How did Lacoste reach 8.3 ROAS?" autocomplete="off" aria-label="Question">
+    <button class="chat-send" type="submit" aria-label="Send">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"></path><path d="M22 2l-7 20-4-9-9-4 20-7z"></path></svg>
+    </button>
+  </form>
+</div>
+
+<!-- PRINT SHEET (PDF export target) -->
+<div id="print-sheet"></div>
+
+<script src="assets/qa-data.js"></script>
+<script src="assets/features.js"></script>
+<script src="assets/tools.js"></script>
+<script src="assets/field.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  /* ==========================================================
+     SHARED
+     ========================================================== */
+
+  /* escape user-supplied text before it is inserted as innerHTML */
+  var ESC_MAP = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ESC_MAP[c]; });
+  }
+  /* robust number parser: handles en (1,234.56) and vi/eu (1.234,56) grouping */
+  function parseNum(v) {
+    var s = String(v == null ? "" : v).trim().replace(/[^\d.,\-]/g, "");
+    if (!s) return 0;
+    var neg = /^-/.test(s);
+    s = s.replace(/-/g, "");
+    var commas = (s.match(/,/g) || []).length;
+    var dots = (s.match(/\./g) || []).length;
+    var dec = null;
+    if (commas && dots) {
+      dec = s.lastIndexOf(",") > s.lastIndexOf(".") ? "," : ".";
+    } else if (commas === 1 || dots === 1) {
+      var sep = commas ? "," : ".";
+      var after = s.length - s.lastIndexOf(sep) - 1;
+      if (after !== 3) dec = sep;
+    }
+    var intPart, frac = "";
+    if (dec) {
+      var li = s.lastIndexOf(dec);
+      intPart = s.slice(0, li).replace(/[.,]/g, "");
+      frac = s.slice(li + 1).replace(/[.,]/g, "");
+    } else {
+      intPart = s.replace(/[.,]/g, "");
+    }
+    var val = parseFloat((intPart || "0") + (frac ? "." + frac : ""));
+    if (!isFinite(val)) return 0;
+    return neg ? -val : val;
+  }
+
+  var progress = document.getElementById("progress");
+  var nav = document.getElementById("nav");
+
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    progress.style.transform = "scaleX(" + (pct / 100) + ")";
+    nav.classList.toggle("scrolled", h.scrollTop > 12);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* reveal */
+  var revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -60px 0px" });
+    revealEls.forEach(function (el) { revealObserver.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* counters */
+  function animateCount(el) {
+    /* the markup already holds the final value; under reduced motion leave it there */
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var target = parseFloat(el.dataset.target);
+    var decimals = parseInt(el.dataset.decimals || "0", 10);
+    var prefix = el.dataset.prefix || "";
+    var suffix = el.dataset.suffix || "";
+    var duration = 1100;
+    var start = null;
+    function step(now) {
+      if (start === null) start = now;
+      var p = Math.min((now - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var value = target * eased;
+      el.textContent = prefix + value.toLocaleString("en-US", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  var counters = document.querySelectorAll(".count");
+  if ("IntersectionObserver" in window) {
+    var countObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          countObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { countObserver.observe(el); });
+  }
+
+  /* UA rows: "See the case" opens the case panel under its row */
+  document.querySelectorAll(".ua-more").forEach(function (b) {
+    var panel = document.getElementById(b.getAttribute("aria-controls"));
+    if (!panel) return;
+    b.addEventListener("click", function () {
+      var open = !panel.classList.contains("open");
+      panel.classList.toggle("open", open);
+      b.setAttribute("aria-expanded", String(open));
+      b.firstChild.nodeValue = open ? "Hide the case" : "See the case";
+    });
+  });
+
+  /* brand strip: an item with data-src="assets/logos/<file>" shows that logo instead of
+     its name (the name stays as alt text), then the list is doubled so it can scroll as
+     one seamless loop */
+  var brandTrack = document.querySelector(".brands-track");
+  if (brandTrack) {
+    var brandItems = [].slice.call(brandTrack.children);
+    brandItems.forEach(function (li) {
+      var clone = li.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      brandTrack.appendChild(clone);
+    });
+    brandTrack.classList.add("dup");
+    brandItems.forEach(function (li) {
+      var slug = li.getAttribute("data-logo");
+      var src = li.getAttribute("data-src");
+      if (!slug || !src) return;
+      var img = new Image();
+      img.onload = function () {
+        brandTrack.querySelectorAll('li[data-logo="' + slug + '"]').forEach(function (node) {
+          var name = node.textContent.trim();
+          var pic = img.cloneNode();
+          pic.alt = node.getAttribute("aria-hidden") ? "" : name;
+          node.textContent = "";
+          node.appendChild(pic);
+        });
+      };
+      img.src = src;
+    });
+  }
+
+  /* case tabs */
+  var tabs = document.querySelectorAll(".tab");
+  var panels = document.querySelectorAll(".case-panel");
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      tabs.forEach(function (t) { t.classList.remove("active"); });
+      panels.forEach(function (p) { p.classList.remove("active"); });
+      tab.classList.add("active");
+      var target = document.getElementById(tab.dataset.case);
+      if (target) target.classList.add("active");
+    });
+  });
+
+  /* experience accordion */
+  document.querySelectorAll(".exp-head").forEach(function (head) {
+    head.addEventListener("click", function () {
+      var item = head.parentElement;
+      var isOpen = item.classList.contains("open");
+      item.classList.toggle("open", !isOpen);
+      head.setAttribute("aria-expanded", String(!isOpen));
+    });
+  });
+
+  /* client filter */
+  var chips = document.querySelectorAll(".chip");
+  var cards = document.querySelectorAll(".client-card");
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      chips.forEach(function (c) { c.classList.remove("active"); });
+      chip.classList.add("active");
+      var filter = chip.dataset.filter;
+      cards.forEach(function (card) {
+        var show = filter === "all" || card.dataset.type === filter;
+        card.classList.toggle("hidden", !show);
+      });
+    });
+  });
+
+  /* active nav link */
+  var navLinks = document.querySelectorAll(".nav-links a");
+  var navSections = [];
+  navLinks.forEach(function (link) {
+    var id = link.getAttribute("href").slice(1);
+    var section = document.getElementById(id);
+    if (section) navSections.push({ link: link, section: section });
+  });
+  if ("IntersectionObserver" in window && navSections.length) {
+    var navObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          navLinks.forEach(function (l) { l.classList.remove("active"); });
+          var match = navSections.filter(function (s) { return s.section === entry.target; })[0];
+          if (match) match.link.classList.add("active");
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    navSections.forEach(function (s) { navObserver.observe(s.section); });
+  }
+
+  /* ==========================================================
+     TOOL TABS
+     ========================================================== */
+  /* Try my tool: two groups behind one tab row (both visible without script) */
+  var groupTabs = document.querySelectorAll(".group-tab");
+  function showToolGroup(id) {
+    groupTabs.forEach(function (t) {
+      var on = t.dataset.group === id;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", String(on));
+    });
+    document.querySelectorAll(".tool-group").forEach(function (g) {
+      g.classList.toggle("active", g.id === id);
+    });
+    if (typeof cmdPause === "function" && id !== "grpBuilt") cmdPause();
+  }
+  window.showToolGroup = showToolGroup;
+  groupTabs.forEach(function (t) {
+    t.addEventListener("click", function () { showToolGroup(t.dataset.group); });
+  });
+
+  var toolTabs = document.querySelectorAll(".tool-tab");
+  var toolPanels = document.querySelectorAll(".tool-panel");
+
+  toolTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      toolTabs.forEach(function (t) { t.classList.remove("active"); });
+      toolPanels.forEach(function (p) { p.classList.remove("active"); });
+      tab.classList.add("active");
+      var target = document.getElementById(tab.dataset.tool);
+      if (target) target.classList.add("active");
+      document.querySelectorAll("#toolDesc > div").forEach(function (d) {
+        d.classList.toggle("active", d.dataset.for === tab.dataset.tool);
+      });
+
+      /* command center pause/resume on tab change */
+      if (tab.dataset.tool === "tool3") {
+        cmdResume();
+      } else {
+        cmdPause();
+      }
+    });
+  });
+
+  /* ==========================================================
+     TOOL 1: CAMPAIGN STRUCTURE PLANNER
+     ========================================================== */
+  (function () {
+    var cpPlan = document.getElementById("cpPlan");
+    var cpUsed = document.getElementById("cpUsed");
+    var cpRemain = document.getElementById("cpRemain");
+    var osSlider = document.getElementById("osSlider");
+    var audSlider = document.getElementById("audSlider");
+    var agSlider = document.getElementById("agSlider");
+    var cpOS = document.getElementById("cpOS");
+    var cpDate = document.getElementById("cpDate");
+    var cpUnit = document.getElementById("cpUnit");
+    var cpChannel = document.getElementById("cpChannel");
+    var cpObj = document.getElementById("cpObj");
+    var cpAud = document.getElementById("cpAud");
+    var cpAudCustom = document.getElementById("cpAudCustom");
+    var cpNamePreview = document.getElementById("cpNamePreview");
+    var cpAdSetInput = document.getElementById("cpAdSetInput");
+    var cpAddAdSet = document.getElementById("cpAddAdSet");
+    var cpAdSetList = document.getElementById("cpAdSetList");
+    var cpCreate = document.getElementById("cpCreate");
+    var cpExport = document.getElementById("cpExport");
+    var cpClear = document.getElementById("cpClear");
+    var cpOpMap = document.getElementById("cpOpMap");
+
+    if (!cpPlan) return;
+
+    var campaigns = [];
+    var currentAdSets = [];
+
+    function formatVND(n) {
+      return Math.round(n).toLocaleString("en-US");
+    }
+
+    function updateBudget() {
+      var plan = parseFloat(cpPlan.value) || 0;
+      var used = parseFloat(cpUsed.value) || 0;
+      var remain = Math.max(0, plan - used);
+      cpRemain.textContent = formatVND(remain);
+
+      var osPct = parseInt(osSlider.value, 10);
+      var audPct = parseInt(audSlider.value, 10);
+      var agPct = parseInt(agSlider.value, 10);
+
+      document.getElementById("osA").textContent = osPct + "%";
+      document.getElementById("osI").textContent = (100 - osPct) + "%";
+      document.getElementById("osAv").textContent = formatVND(remain * osPct / 100);
+      document.getElementById("osIv").textContent = formatVND(remain * (100 - osPct) / 100);
+
+      document.getElementById("audRet").textContent = audPct + "%";
+      document.getElementById("audPros").textContent = (100 - audPct) + "%";
+      document.getElementById("audRetV").textContent = formatVND(remain * audPct / 100);
+      document.getElementById("audProsV").textContent = formatVND(remain * (100 - audPct) / 100);
+
+      document.getElementById("agGp").textContent = agPct + "%";
+      document.getElementById("agCos").textContent = (100 - agPct) + "%";
+      document.getElementById("agGpV").textContent = formatVND(remain * agPct / 100);
+      document.getElementById("agCosV").textContent = formatVND(remain * (100 - agPct) / 100);
+    }
+
+    function updateName() {
+      var os = cpOS.value;
+      var unit = cpUnit.value;
+      var channel = cpChannel.value;
+      var obj = cpObj.value;
+      var aud = cpAud.value;
+      if (aud === "__custom") {
+        /* a typed audience goes into the name as a clean code: A-Z, 0-9 and underscores */
+        aud = (cpAudCustom.value || "").toUpperCase().replace(/\s+/g, "_").replace(/[^A-Z0-9_]/g, "") || "CUSTOM";
+      }
+      var date = cpDate.value || "000000";
+      var name = os + "_" + unit + "_" + channel + "_" + obj + "_" + aud + "_" + date;
+      cpNamePreview.textContent = name;
+      return name;
+    }
+
+    function renderAdSetList() {
+      if (currentAdSets.length === 0) {
+        cpAdSetList.innerHTML = '<span style="font-size:13px;color:var(--muted)">No ad sets yet</span>';
+        return;
+      }
+      cpAdSetList.innerHTML = currentAdSets.map(function (a, i) {
+        return '<span style="display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:4px 10px;margin:4px 4px 0 0;font-size:12.5px;color:var(--ink-2)">' +
+          esc(a) + ' <button data-i="' + i + '" class="adset-del" style="background:none;border:none;color:var(--muted);cursor:pointer;font-family:inherit;font-size:14px;padding:0 0 0 4px">×</button></span>';
+      }).join("");
+      cpAdSetList.querySelectorAll(".adset-del").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var i = parseInt(btn.dataset.i, 10);
+          currentAdSets.splice(i, 1);
+          renderAdSetList();
+        });
+      });
+    }
+
+    function renderOpMap() {
+      if (campaigns.length === 0) {
+        cpOpMap.innerHTML = '<p class="opmap-empty">No campaigns yet. Fill in the form and click Create campaign.</p>';
+        return;
+      }
+      cpOpMap.innerHTML = campaigns.map(function (c, ci) {
+        var html = '<div class="opmap-camp">';
+        html += '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">';
+        html += '<span class="opmap-camp-name">' + esc(c.name) + '</span>';
+        html += '<button data-ci="' + ci + '" class="opmap-del" style="background:none;border:none;color:var(--muted);cursor:pointer;font-family:inherit;font-size:16px;line-height:1;padding:0">×</button>';
+        html += '</div>';
+        if (c.adsets.length > 0) {
+          c.adsets.forEach(function (a) {
+            html += '<div class="opmap-adset">';
+            html += '<div class="opmap-adset-name">' + esc(a) + '</div>';
+            html += '<div class="opmap-ad">Ads</div>';
+            html += '</div>';
+          });
+        } else {
+          html += '<div class="opmap-adset"><div class="opmap-adset-name" style="color:var(--muted)">No ad sets yet</div></div>';
+        }
+        html += '</div>';
+        return html;
+      }).join("");
+      cpOpMap.querySelectorAll(".opmap-del").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var ci = parseInt(btn.dataset.ci, 10);
+          campaigns.splice(ci, 1);
+          renderOpMap();
+        });
+      });
+    }
+
+    function addAdSet() {
+      var name = cpAdSetInput.value.trim();
+      if (!name) return;
+      currentAdSets.push(name);
+      cpAdSetInput.value = "";
+      renderAdSetList();
+    }
+
+    function createCampaign() {
+      var name = updateName();
+      campaigns.push({ name: name, adsets: currentAdSets.slice() });
+      currentAdSets = [];
+      renderAdSetList();
+      renderOpMap();
+    }
+
+    function exportCSV() {
+      var rows = [["Campaign", "Ad Set", "Ad"]];
+      campaigns.forEach(function (c) {
+        if (c.adsets.length === 0) {
+          rows.push([c.name, "", ""]);
+        } else {
+          c.adsets.forEach(function (a) {
+            rows.push([c.name, a, "Ads"]);
+          });
+        }
+      });
+      var csv = rows.map(function (r) {
+        return r.map(function (v) {
+          var s = String(v);
+          /* neutralise spreadsheet formula injection (=, +, -, @, tab, CR) */
+          if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+          return '"' + s.replace(/"/g, '""') + '"';
+        }).join(",");
+      }).join("\n");
+      var blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "campaign_structure.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    /* events */
+    [cpPlan, cpUsed].forEach(function (el) {
+      el.addEventListener("input", updateBudget);
+    });
+    [osSlider, audSlider, agSlider].forEach(function (el) {
+      el.addEventListener("input", updateBudget);
+    });
+    cpAud.addEventListener("change", function () {
+      var custom = cpAud.value === "__custom";
+      cpAudCustom.hidden = !custom;
+      if (custom) cpAudCustom.focus();
+    });
+    cpAudCustom.addEventListener("input", updateName);
+    [cpOS, cpUnit, cpChannel, cpObj, cpAud].forEach(function (el) {
+      el.addEventListener("change", updateName);
+    });
+    cpDate.addEventListener("input", updateName);
+    cpAddAdSet.addEventListener("click", addAdSet);
+    cpAdSetInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); addAdSet(); }
+    });
+    cpCreate.addEventListener("click", createCampaign);
+    cpExport.addEventListener("click", exportCSV);
+    cpClear.addEventListener("click", function () {
+      campaigns = [];
+      currentAdSets = [];
+      renderAdSetList();
+      renderOpMap();
+    });
+
+    /* init */
+    updateBudget();
+    updateName();
+    renderAdSetList();
+    renderOpMap();
+  })();
+
+  /* ==========================================================
+     TOOL 2: OPERATIONAL HIERARCHY DASHBOARD
+     ========================================================== */
+  (function () {
+    var dashSample = document.getElementById("dashSample");
+    var dashKpis = document.getElementById("dashKpis");
+    var dashChartWrap = document.getElementById("dashChartWrap");
+    var fbFile = document.getElementById("fbFile");
+    var ttFile = document.getElementById("ttFile");
+    var fbZone = document.getElementById("fbZone");
+    var ttZone = document.getElementById("ttZone");
+    var fbName = document.getElementById("fbName");
+    var ttName = document.getElementById("ttName");
+
+    if (!dashSample) return;
+
+    var sample = {
+      totalSpend: 432500000,
+      totalSubs: 28410,
+      avgCAC: 15222,
+      avgCPM: 41300,
+      byType: [
+        { label: "RET", value: 168000000 },
+        { label: "PROS", value: 152000000 },
+        { label: "REM", value: 112500000 }
+      ],
+      channels: [
+        { name: "In-house", spend: 320000000, subs: 21000, cac: 15238 },
+        { name: "Agency", spend: 112500000, subs: 7410, cac: 15182 }
+      ]
+    };
+
+    function formatShort(n) {
+      if (n >= 1000000000) return (n / 1000000000).toFixed(1) + "B";
+      if (n >= 1000000) return (n / 1000000).toFixed(1) + "M";
+      if (n >= 1000) return (n / 1000).toFixed(0) + "K";
+      return String(n);
+    }
+
+    /* parsed real uploads per platform (null until a valid file is read) */
+    var uploads = { fb: null, tt: null };
+
+    function normHead(s) {
+      return String(s || "").toLowerCase().normalize("NFD")
+        .replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").trim();
+    }
+    var RATIO_HINTS = ["per ", "cpa", "cpc", "cpm", "ctr", "roas", "rate", "ty le", "/", "%", "avg", "trung binh"];
+    var COLS = {
+      spend: ["amount spent", "spend", "chi phi", "chi tieu", "cost", "ngan sach", "budget"],
+      subs: ["conversions", "conversion", "results", "result", "ket qua", "purchases", "purchase", "subs", "dang ky", "leads", "chuyen doi"],
+      imp: ["impressions", "impression", "lan hien thi", "luot hien thi", "reach", "imp"]
+    };
+    function detectCols(headRow) {
+      var found = { spend: -1, subs: -1, imp: -1 };
+      headRow.forEach(function (h, ci) {
+        var c = normHead(h);
+        if (!c) return;
+        var ratio = RATIO_HINTS.some(function (r) { return c.indexOf(r) !== -1; });
+        if (ratio) return;
+        for (var k in COLS) {
+          if (found[k] !== -1) continue;
+          if (COLS[k].some(function (al) { return c === al || c.indexOf(al) !== -1; })) { found[k] = ci; break; }
+        }
+      });
+      return found;
+    }
+    function parseCSV(text) {
+      var first = (text.split(/\r?\n/)[0] || "");
+      var delim = ",";
+      [",", ";", "\t"].forEach(function (d) {
+        if (first.split(d).length > first.split(delim).length) delim = d;
+      });
+      var out = [], row = [], field = "", inQ = false, i, ch;
+      for (i = 0; i < text.length; i++) {
+        ch = text[i];
+        if (inQ) {
+          if (ch === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else inQ = false; }
+          else field += ch;
+        } else if (ch === '"') inQ = true;
+        else if (ch === delim) { row.push(field); field = ""; }
+        else if (ch === "\n") { row.push(field); field = ""; if (row.length > 1 || row[0] !== "") out.push(row); row = []; }
+        else if (ch !== "\r") field += ch;
+      }
+      row.push(field);
+      if (row.length > 1 || row[0] !== "") out.push(row);
+      return out;
+    }
+    function processText(text) {
+      var table = parseCSV(text);
+      if (table.length < 2) return null;
+      var map = detectCols(table[0]);
+      if (map.spend === -1) return null;
+      var agg = { spend: 0, subs: 0, imp: 0 };
+      for (var i = 1; i < table.length; i++) {
+        var r = table[i];
+        agg.spend += parseNum(r[map.spend]);
+        if (map.subs > -1) agg.subs += parseNum(r[map.subs]);
+        if (map.imp > -1) agg.imp += parseNum(r[map.imp]);
+      }
+      return agg;
+    }
+
+    function buildFromUploads() {
+      var chans = [];
+      if (uploads.fb) chans.push({ name: "Facebook", spend: uploads.fb.spend, subs: uploads.fb.subs, imp: uploads.fb.imp });
+      if (uploads.tt) chans.push({ name: "TikTok", spend: uploads.tt.spend, subs: uploads.tt.subs, imp: uploads.tt.imp });
+      var totalSpend = 0, totalSubs = 0, totalImp = 0;
+      chans.forEach(function (c) { totalSpend += c.spend; totalSubs += c.subs; totalImp += c.imp; });
+      return {
+        totalSpend: totalSpend,
+        totalSubs: totalSubs,
+        avgCAC: totalSubs > 0 ? Math.round(totalSpend / totalSubs) : 0,
+        avgCPM: totalImp > 0 ? Math.round(totalSpend / totalImp * 1000) : 0,
+        byType: chans.map(function (c) { return { label: c.name, value: c.spend }; }),
+        channels: chans.map(function (c) {
+          return { name: c.name, spend: c.spend, subs: c.subs, cac: c.subs > 0 ? Math.round(c.spend / c.subs) : 0 };
+        })
+      };
+    }
+
+    var colors = ["var(--color-glyph-4)", "var(--color-glyph-3)", "var(--color-glyph-2)"];
+    function renderDashboard(data) {
+      document.getElementById("kpiSpend").textContent = formatShort(data.totalSpend);
+      document.getElementById("kpiSubs").textContent = data.totalSubs.toLocaleString("en-US");
+      document.getElementById("kpiCac").textContent = data.avgCAC ? data.avgCAC.toLocaleString("en-US") : "-";
+      document.getElementById("kpiCpm").textContent = data.avgCPM ? data.avgCPM.toLocaleString("en-US") : "-";
+
+      var vals = data.byType.map(function (b) { return b.value; });
+      var maxVal = Math.max.apply(null, vals.length ? vals : [1]) || 1;
+      document.getElementById("dashBars").innerHTML = data.byType.map(function (b, i) {
+        var h = Math.round((b.value / maxVal) * 100);
+        return '<div class="bar-col">' +
+          '<div class="bar-val">' + formatShort(b.value) + '</div>' +
+          '<div class="bar" style="height:' + h + '%;background:' + colors[i % colors.length] + '"></div>' +
+          '<div class="bar-label">' + esc(b.label) + '</div>' +
+          '</div>';
+      }).join("");
+
+      document.getElementById("dashCompare").innerHTML = data.channels.map(function (c) {
+        return '<tr><td>' + esc(c.name) + '</td><td>' + formatShort(c.spend) + '</td><td>' +
+          c.subs.toLocaleString("en-US") + '</td><td>' + (c.cac ? c.cac.toLocaleString("en-US") : "-") + '</td></tr>';
+      }).join("");
+
+      /* titles follow the data: the sample splits by campaign type and by team (in-house, agency);
+         real uploads are summed per platform file, so they compare Facebook and TikTok */
+      var real = data !== sample;
+      document.getElementById("dashBarsTitle").textContent = real ? "Spend by platform" : "Spend by campaign type";
+      document.getElementById("dashCompareTitle").textContent = real ? "Facebook vs TikTok efficiency" : "In-house vs agency efficiency";
+
+      dashKpis.style.display = "grid";
+      dashChartWrap.style.display = "block";
+    }
+
+    function refresh() {
+      renderDashboard((uploads.fb || uploads.tt) ? buildFromUploads() : sample);
+    }
+
+    dashSample.addEventListener("click", function () {
+      uploads.fb = null;
+      uploads.tt = null;
+      fbZone.classList.add("has-file");
+      ttZone.classList.add("has-file");
+      fbName.textContent = "FB_RAW.csv (sample)";
+      ttName.textContent = "TikTok_RAW.csv (sample)";
+      renderDashboard(sample);
+    });
+
+    function handleFile(file, zone, nameEl, key) {
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        var agg = processText(String(reader.result));
+        zone.classList.add("has-file");
+        if (!agg) {
+          nameEl.textContent = file.name + ": spend column not found";
+          return;
+        }
+        uploads[key] = agg;
+        nameEl.textContent = file.name;
+        refresh();
+      };
+      reader.onerror = function () { nameEl.textContent = file.name + ": could not read the file"; };
+      reader.readAsText(file);
+    }
+
+    fbFile.addEventListener("change", function (e) { handleFile(e.target.files[0], fbZone, fbName, "fb"); });
+    ttFile.addEventListener("change", function (e) { handleFile(e.target.files[0], ttZone, ttName, "tt"); });
+  })();
+
+  /* ==========================================================
+     TOOL 3: UA COMMAND CENTER
+     ========================================================== */
+  var cmdStreamTimer = null;
+  var velocityTimer = null;
+  var velocityData = [];
+  var cmdPaused = false;
+
+  function cmdPause() {
+    cmdPaused = true;
+    var btn = document.getElementById("cmdPause");
+    if (btn) btn.textContent = "Resume";
+  }
+
+  function cmdResume() {
+    cmdPaused = false;
+    var btn = document.getElementById("cmdPause");
+    if (btn) btn.textContent = "Pause";
+    if (!cmdStreamTimer) startStream();
+    if (!velocityTimer) startVelocity();
+  }
+
+  var networkList = [
+    { name: "AdFlex", subs: 48, spend: 32644862 },
+    { name: "AccessTrade", subs: 120, spend: 85331158 },
+    { name: "Dinos", subs: 16, spend: 28330159 },
+    { name: "Omega", subs: 90, spend: 55642817 },
+    { name: "Cô Cô Cô", subs: 211, spend: 118532815 }
+  ];
+
+  function renderNetworks() {
+    var tbody = document.getElementById("cmdNetworks");
+    if (!tbody) return;
+    var withCac = networkList.map(function (n) {
+      return { name: n.name, subs: n.subs, cac: Math.round(n.spend / Math.max(1, n.subs)) };
+    });
+    var sorted = withCac.map(function (n) { return n.cac; }).sort(function (a, b) { return a - b; });
+    var mid = sorted.length / 2;
+    var median = sorted.length % 2 ? sorted[(sorted.length - 1) / 2] : (sorted[mid - 1] + sorted[mid]) / 2;
+    tbody.innerHTML = withCac.map(function (n) {
+      /* status derives from CAC, not a hardcoded label: cheap vs the median
+         = SCALING (green), >1.5x median = WARNING (red), else STEADY */
+      var status, cls;
+      if (n.cac > median * 1.5) { status = "WARNING"; cls = "warn"; }
+      else if (n.cac <= median * 0.9) { status = "SCALING"; cls = "pos"; }
+      else { status = "STEADY"; cls = ""; }
+      return "<tr><td>" + esc(n.name) + "</td><td>" + n.subs + "</td><td>" + n.cac.toLocaleString("en-US") +
+        "</td><td class='" + cls + "'>" + status + "</td></tr>";
+    }).join("");
+  }
+
+  function randomTime() {
+    var d = new Date();
+    return d.toTimeString().slice(0, 8) + "." + String(d.getMilliseconds()).padStart(3, "0").slice(0, 2);
+  }
+
+  function randomItem(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function addStreamRow() {
+    var tbody = document.getElementById("cmdStream");
+    if (!tbody) return;
+    var networks = ["Omega", "AdFlex", "AccessTrade", "Cô Cô Cô", "Dinos"];
+    var actions = ["App Install", "App Install", "App Install", "VIP Subscription"];
+    var platforms = ["Android", "iOS", "SmartTV"];
+    var cost = (Math.random() * 22000 + 18000).toFixed(0);
+    var row = document.createElement("tr");
+    row.innerHTML = "<td>" + randomTime() + "</td><td>" + randomItem(networks) + "</td><td>" +
+      randomItem(actions) + "</td><td>" + randomItem(platforms) + "</td><td>" +
+      parseInt(cost, 10).toLocaleString("en-US") + " VND</td>";
+    tbody.insertBefore(row, tbody.firstChild);
+    while (tbody.children.length > 8) {
+      tbody.removeChild(tbody.lastChild);
+    }
+  }
+
+  function seedStream() {
+    var tbody = document.getElementById("cmdStream");
+    if (!tbody) return;
+    tbody.innerHTML = "";
+    for (var i = 0; i < 6; i++) {
+      addStreamRow();
+    }
+  }
+
+  function startStream() {
+    if (cmdStreamTimer) return;
+    seedStream();
+    cmdStreamTimer = setInterval(function () {
+      if (!cmdPaused) addStreamRow();
+    }, 1800);
+  }
+
+  function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+
+  /* velocity chart */
+  function drawVelocity() {
+    var canvas = document.getElementById("velocityChart");
+    if (!canvas) return;
+    var dpr = window.devicePixelRatio || 1;
+    var W = canvas.offsetWidth;
+    var H = canvas.offsetHeight;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    /* grid */
+    ctx.strokeStyle = cssVar("--color-graphite-glyph-2");
+    ctx.lineWidth = 1;
+    for (var i = 1; i < 4; i++) {
+      var y = (H / 4) * i + 0.5;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(W, y);
+      ctx.stroke();
+    }
+
+    if (velocityData.length < 2) return;
+
+    var max = Math.max.apply(null, velocityData);
+    var min = Math.min.apply(null, velocityData);
+    var range = max - min || 1;
+    var stepX = W / (velocityData.length - 1);
+
+    ctx.beginPath();
+    velocityData.forEach(function (v, i) {
+      var x = i * stepX;
+      var y = H - 8 - ((v - min) / range) * (H - 20);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = cssVar("--color-accent-2");
+    ctx.lineWidth = 1.5;
+    ctx.lineJoin = "round";
+    ctx.stroke();
+
+    /* fill */
+    ctx.lineTo(W, H);
+    ctx.lineTo(0, H);
+    ctx.closePath();
+    ctx.globalAlpha = 0.14;
+    ctx.fillStyle = cssVar("--color-accent-2");
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+
+  function pushVelocity() {
+    var base = velocityData.length > 0 ? velocityData[velocityData.length - 1] : 50;
+    var next = base + (Math.random() - 0.5) * 30;
+    next = Math.max(10, Math.min(100, next));
+    velocityData.push(next);
+    if (velocityData.length > 40) velocityData.shift();
+    drawVelocity();
+  }
+
+  function startVelocity() {
+    if (velocityTimer) return;
+    velocityData = [];
+    for (var i = 0; i < 20; i++) {
+      velocityData.push(Math.random() * 80 + 10);
+    }
+    drawVelocity();
+    velocityTimer = setInterval(function () {
+      if (!cmdPaused) pushVelocity();
+    }, 1200);
+  }
+
+  /* pause button */
+  var cmdPauseBtn = document.getElementById("cmdPause");
+  if (cmdPauseBtn) {
+    cmdPauseBtn.addEventListener("click", function () {
+      if (cmdPaused) {
+        cmdResume();
+      } else {
+        cmdPause();
+      }
+    });
+  }
+
+  /* clock label */
+  function updateClock() {
+    var el = document.getElementById("cmdClock");
+    if (!el) return;
+    var d = new Date();
+    el.textContent = "LIVE " + d.toTimeString().slice(0, 8);
+  }
+
+  /* init */
+  renderNetworks();
+  if (document.getElementById("tool3").classList.contains("active")) {
+    cmdResume();
+  } else {
+    cmdPause();
+  }
+  setInterval(function () {
+    updateClock();
+    if (!cmdPaused) renderNetworks();
+  }, 5000);
+
+  window.addEventListener("resize", function () {
+    drawVelocity();
+  });
+
+})();
+</script>
+</body>
+</html>
