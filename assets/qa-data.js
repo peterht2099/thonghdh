@@ -24,7 +24,7 @@ window.PORTFOLIO_QA = [
   {
     kw: ["ling tutor", "ling", "tiktok moi", "rating thap", "70%", "thi truong my", "us market",
          "language app", "language learning", "new tiktok account", "low rating"],
-    a: "<b>Ling Tutor</b> is a language learning app that earns money from in-app ads (IAA). I ran it for the US market on TikTok and reached <b>D7 ROAS 70%</b> at 3,000 USD per month, with budget still growing, even with a brand-new TikTok account, no original creatives from the client and a low store rating. I structured the account by creative concept: each campaign holds one concept and one creative batch, and bids on IAA revenue or on target ROAS D0 at 65% to 85%.",
+    a: "<b>Ling Tutor</b> is a language learning app that earns money from in-app ads (IAA). I ran it for the US market on TikTok and reached <b>D7 ROAS 70%</b> at 3,600 USD per month, with budget still growing, even with a brand-new TikTok account, no original creatives from the client and a low store rating. I structured the account by creative concept: each campaign holds one concept and one creative batch, and bids on IAA revenue or on target ROAS D0 at 65% to 85%.",
     actions: [{ t: "section", v: "ua", l: "View User Acquisition" }]
   },
   {
