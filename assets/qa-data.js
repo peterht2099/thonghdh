@@ -18,13 +18,18 @@ window.PORTFOLIO_QA = [
   {
     kw: ["user acquisition", "ua", "keo user", "chay app", "mobile app", "app marketing", "mmp", "appsflyer", "adjust", "postback", "cohort", "d7", "d1",
          "acquisition", "app campaigns", "app installs", "installs", "apps and games", "mobile games"],
-    a: "I run <b>cross-platform user acquisition</b> for apps and games: <b>Ling Tutor</b> (IAA, US market, D7 ROAS 70%), <b>Galaxy Play</b> (IAP subscription, 23,435 paying subscribers across App + Web), <b>Bonboncar</b> (in-app event optimization on the booking event, 226 bookings), and games at <b>Blue Media</b> on AppLovin, Moloco, TikTok and Meta. I read CPI, D1/D7 ROAS, retention and LTV by cohort, and check them against postback data from the MMP (AppsFlyer, Adjust).",
+    a: "I run <b>cross-platform user acquisition</b> for apps and games: <b>Ling Tutor</b> (IAA, US market, D7 ROAS 70%), <b>Traindoku Puzzle</b> (IAA, US and Tier 1, D1 ROAS 66%), <b>Galaxy Play</b> (IAP subscription, 23,435 paying subscribers across App + Web), <b>Bonboncar</b> (in-app event optimization on the booking event, 226 bookings), and games at <b>Blue Media</b> on AppLovin, Moloco, TikTok and Meta. I read CPI, D1/D7 ROAS, retention and LTV by cohort, and check them against postback data from the MMP (AppsFlyer, Adjust).",
     actions: [{ t: "section", v: "ua", l: "View User Acquisition" }]
   },
   {
     kw: ["ling tutor", "ling", "tiktok moi", "rating thap", "70%", "thi truong my", "us market",
          "language app", "language learning", "new tiktok account", "low rating"],
     a: "<b>Ling Tutor</b> is a language learning app that earns money from in-app ads (IAA). I ran it for the US market on TikTok and reached <b>D7 ROAS 70%</b> at 3,600 USD per month, with budget still growing, even with a brand-new TikTok account, no original creatives from the client and a low store rating. I structured the account by creative concept: each campaign holds one concept and one creative batch, and bids on IAA revenue or on target ROAS D0 at 65% to 85%.",
+    actions: [{ t: "section", v: "ua", l: "View User Acquisition" }]
+  },
+  {
+    kw: ["traindoku", "traindoku puzzle", "puzzle", "puzzle game", "puzzle games", "game giai do", "tier 1", "0.45", "66%", "split by geo"],
+    a: "<b>Traindoku Puzzle</b> is a puzzle game that earns money from in-app ads (IAA). I ran it on AppLovin for the US and Tier 1 markets and reached <b>D1 ROAS 66%</b> at a <b>CPI of $0.45</b>. I split campaigns by GEO, so each market received budget in line with its own performance. At Blue Media I also ran two other puzzle games on Yandex Direct: Coffee Run Puzzle and Water Loop Puzzle.",
     actions: [{ t: "section", v: "ua", l: "View User Acquisition" }]
   },
   {

@@ -568,7 +568,7 @@
     }
 
     function greet() {
-      addBotMsg("Hello, I am the assistant on <b>Thong</b>'s website. Ask me about user acquisition for apps (Ling Tutor, Galaxy Play, Bonboncar, games at Blue Media), the 5 case studies (Lacoste, LyN, JNTO, ACFC, Binrou Bakery), his experience, how he works, or how to use Try my tool to calculate ROI and analyze a CSV. If I do not have the answer, I will prepare an email so you can send your question to Thong directly.");
+      addBotMsg("Hello, I am the assistant on <b>Thong</b>'s website. Ask me about user acquisition for apps (Ling Tutor, Traindoku Puzzle, Galaxy Play, Bonboncar, games at Blue Media), the 5 case studies (Lacoste, LyN, JNTO, ACFC, Binrou Bakery), his experience, how he works, or how to use Try my tool to calculate ROI and analyze a CSV. If I do not have the answer, I will prepare an email so you can send your question to Thong directly.");
     }
 
     function open() {
