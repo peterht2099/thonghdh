@@ -35,7 +35,7 @@ window.PORTFOLIO_QA = [
   {
     kw: ["bonboncar", "thue xe", "o to", "booking", "226", "852", "lead form", "message ads",
          "car rental", "rent a car", "bookings", "lead ads"],
-    a: "<b>Bonboncar</b> is a car rental app. The campaign used <b>in-app event optimization</b>, which means optimizing for the booking event inside the app. I ran it from a new ad account with a budget of 190M VND: <b>226 verified bookings</b> at a CPR of about 314k (71M spent) and 852 qualified message leads at a CPL of about 139.6k (119M spent).",
+    a: "<b>Bonboncar</b> is a car rental app. The campaign used <b>in-app event optimization</b>, which means optimizing for the booking event inside the app. I ran it on Facebook, Google and Apple Search Ads, from a new ad account with a budget of 190M VND: <b>226 verified bookings</b> at a CPR of about 314k (71M spent) and 852 qualified message leads at a CPL of about 139.6k (119M spent).",
     actions: [{ t: "section", v: "ua", l: "View User Acquisition" }]
   },
   {
@@ -71,7 +71,7 @@ window.PORTFOLIO_QA = [
   {
     kw: ["galaxy play", "galaxy", "23435", "23,435", "dang ky", "app", "ngan sach bi cat", "61.2", "web",
          "subscription", "subscribers", "budget cut", "streaming"],
-    a: "For <b>Galaxy Play</b>, the budget was cut by 61.2% in the middle of the campaign (1.52B to 590M VND). I audited the MMP data and split the budget by platform and OS: <b>iOS on TikTok, Android on Meta</b>, with campaigns on each platform also split by region (North and South Vietnam). Gross revenue held at 1.45B VND, with 23,435 paying subscribers across App + Web, and blended CIR fell from 62.6% to 40.4%. The site has simulations of the campaign planner, cross-platform dashboard and UA command center, the three tools I used for this account. You can find them under Try my tool, in the Planning tools tab.",
+    a: "For <b>Galaxy Play</b>, the budget was cut by 61.2% in the middle of the campaign (1.52B to 590M VND). The platforms were Facebook, Google, TikTok, Unity and ad networks. I audited the MMP data and split the budget by platform and OS: <b>iOS on TikTok, Android on Meta</b>, with campaigns on each platform also split by region (North and South Vietnam). Gross revenue held at 1.45B VND, with 23,435 paying subscribers across App + Web, and blended CIR fell from 62.6% to 40.4%. The site has simulations of the campaign planner, cross-platform dashboard and UA command center, the three tools I used for this account. You can find them under Try my tool, in the Planning tools tab.",
     actions: [{ t: "section", v: "tools", l: "Open Planning tools" }]
   },
   {
