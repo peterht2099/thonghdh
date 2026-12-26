@@ -81,10 +81,10 @@
         var kws = {};
         e.kw.forEach(function (k) { var t = tokens(k); if (t.length) kws[t.join(" ")] = t.length; });
         all.push({ src: e, kind: kind, plan: e.p && e.p !== "all" ? e.p : null, kws: kws,
-          qt: e.q ? tokens(e.q).filter(function (w) { return !STOP[w]; }) : [], key: e.q ? tokens(e.q).join(" ") : "" });
+          qt: e.q ? tokens(e.q).filter(function (w) { return !STOP[w]; }) : [], keys: (e.q ? [e.q] : []).concat(e.alias || []).map(function (x) { return tokens(x).join(" "); }) });
       });
     }
-    add(data.site, "site"); add(data.about, "site"); add(data.planQa, "plan");
+    add(data.site, "site"); add(data.about, "site"); add(data.pm, "site"); add(data.planQa, "plan");
 
     var df = {}, vocab = {};
     function learn(p) { p.split(" ").forEach(function (w) { vocab[w] = 1; }); }
@@ -140,7 +140,7 @@
       ctx = ctx || {};
       var r = read(q), key = r.t.join(" ");
       r.nameWords = {};
-      var exact = all.filter(function (e) { return e.key && e.key === key; })[0];
+      var exact = all.filter(function (e) { return e.keys.indexOf(key) !== -1; })[0];
       if (exact) return { type: "answer", entries: [exact.src], plan: exact.plan };
 
       var named = Object.keys(plans).filter(function (p) {
@@ -181,6 +181,9 @@
         if (here && here.s * 1.5 >= site.s) return { type: "answer", entries: [here.e.src], plan: ctx.plan };
       }
       var top = per[0] ? per[0].s : 0;
+      /* "you", "your", "Thong": the question is about the person */
+      var person = !planCue && any(r.base, ["you", "your", "yourself", "thong", "ban"]);
+      if (person && site.s >= MIN) return { type: "answer", entries: [site.e.src], plan: null };
       if (site.s >= MIN && site.s >= top * (ctx.plans || planCue ? 1.3 : 0.9)) {
         return { type: "answer", entries: [site.e.src], plan: null };
       }

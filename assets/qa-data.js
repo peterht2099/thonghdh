@@ -105,8 +105,8 @@ window.PORTFOLIO_QA = [
     actions: [{ t: "section", v: "approach", l: "View my process" }]
   },
   {
-    kw: ["kinh nghiem", "background", "market research", "media planning", "gioi thieu", "ban la ai", "muc tieu nghe nghiep", "3 nam", "3+ nam",
-         "experience", "about you", "who are you", "career", "work history", "3 years", "3+ years"],
+    kw: ["kinh nghiem", "background", "market research", "media planning", "muc tieu nghe nghiep", "3 nam", "3+ nam",
+         "experience", "year of experience", "worked in marketing", "how long have you", "career", "work history", "3 years", "3+ years"],
     a: "I am <b>Ho Dac Hieu Thong</b>, a Performance Marketer and User Acquisition specialist in Ho Chi Minh City, with more than 3 years in marketing. I started in Market Research (qualitative and quantitative), then moved to Media Planning and hands-on ad optimization. I have a background in data, planning and client-facing work, and UA experience for apps and games from FADO GO to my current freelance projects. The full list of roles is in the Experience section.",
     actions: [{ t: "section", v: "experience", l: "View Experience" }]
   },
@@ -131,6 +131,6 @@ window.PORTFOLIO_QA = [
 ];
 
 window.PORTFOLIO_FALLBACK = {
-  a: "This question is not covered on the site yet, so I do not want to guess. You can send it to Thong by email. The message is already drafted, so you only need to press send.",
+  a: "I do not have an answer to that. Choose one of the topics below, or send your question to Thong by email.",
   actions: []
 };

@@ -433,8 +433,8 @@
     if (!fab || !window.PortfolioMatch) return;
     var panel = $("chatPanel"), body = $("chatBody"), form = $("chatForm"), input = $("chatText");
     var EMAIL = "hieuthong.workmail@gmail.com";
-    var PLANS = window.PORTFOLIO_PLANS || {}, PLAN_QA = window.PORTFOLIO_PLAN_QA || [], ABOUT_QA = window.PORTFOLIO_ABOUT_QA || [];
-    var bot = window.PortfolioMatch.create({ site: window.PORTFOLIO_QA, about: ABOUT_QA, planQa: PLAN_QA, plans: PLANS });
+    var PLANS = window.PORTFOLIO_PLANS || {}, PLAN_QA = window.PORTFOLIO_PLAN_QA || [], ABOUT_QA = window.PORTFOLIO_ABOUT_QA || [], PM_QA = window.PORTFOLIO_PM_QA || [];
+    var bot = window.PortfolioMatch.create({ site: window.PORTFOLIO_QA, about: ABOUT_QA, pm: PM_QA, planQa: PLAN_QA, plans: PLANS });
 
     var ctx = { plan: null, plans: false };  /* what the conversation is about now */
     var pending = null;                      /* question waiting for a plan name */
@@ -457,8 +457,8 @@
     var ALL_QA = PLAN_QA.filter(function (e) { return e.p === "all"; });
     var TOPICS = {
       general: {
-        hi: "Hello, I am the assistant on <b>Thong</b>'s website. Ask about app and game campaigns, the 5 case studies, the 3 media proposals, his experience or the tools on this page.",
-        qs: [ALL_QA[0]].concat(SITE_QS.slice(0, 3), [MAIL])
+        hi: "Hello, I am the assistant on <b>Thong</b>'s website. Ask about experience, work methods, the app and game campaigns, the case studies or the 3 media proposals.",
+        qs: [ABOUT_QA[0], ALL_QA[0]].concat(SITE_QS.slice(0, 1), PM_QA.filter(function (e) { return e.s === "Creative testing" || e.s === "ROAS drops"; }), [MAIL])
       },
       proposals: {
         hi: "Ask about any of the three proposals, for example budget, creatives, risks or expected results. The answer is short and gives you the slide number.",
@@ -466,7 +466,7 @@
       },
       about: {
         hi: "What do you want to know about <b>Thong</b>? You can start with one of the questions below.",
-        qs: ABOUT_QA
+        qs: ABOUT_QA.slice(0, 4).concat(ABOUT_QA.filter(function (e) { return e.s === "Current work"; }))
       }
     };
 
@@ -568,7 +568,8 @@
         "&body=" + encodeURIComponent(question + "\n\nSent from the chat on the portfolio website.");
     }
 
-    function entryActions(e) {
+    function entryActions(e, q) {
+      if (e.direct) return [{ t: "mailto", href: mailtoLink(q), l: "Send this question by email" }];
       if (e.pg && PLANS[e.p]) {
         return [{ t: "file", href: PLANS[e.p].file + "#page=" + e.pg, l: "Open slide " + e.pg }];
       }
@@ -583,15 +584,18 @@
         var own = PLAN_QA.filter(function (e) { return e.p === plan; });
         var at = own.indexOf(entry);
         from = own.slice(at + 1).concat(own.slice(0, at + 1));
+      } else if (PM_QA.indexOf(entry) !== -1) {
+        var n = PM_QA.indexOf(entry);
+        from = PM_QA.slice(n + 1).concat(PM_QA.slice(0, n));
       } else if (ABOUT_QA.indexOf(entry) !== -1) {
         from = ABOUT_QA.concat(SITE_QS);
       } else if (entry && entry.p === "all") {
         from = TOPICS.proposals.qs.concat(ALL_QA);
       } else {
-        from = SITE_QS.concat(ALL_QA[0], ABOUT_QA);
+        from = entry ? SITE_QS.concat(ALL_QA[0], ABOUT_QA) : [ABOUT_QA[0], ABOUT_QA[2], ALL_QA[0]].concat(SITE_QS, ABOUT_QA);
       }
       return from.filter(function (x) {
-        if (x === entry || asked[x.q]) return false;
+        if (x === entry || !x.q || asked[x.q]) return false;
         /* leave out a question that leads to the answer just given */
         return !(entry && !entry.q && bot.find(x.q, {}).entries && bot.find(x.q, {}).entries[0] === entry);
       }).slice(0, 3);
@@ -616,10 +620,18 @@
         });
         return;
       }
-      if (/^\s*(hi|hello|hey|xin chao|chao( ban)?|thanks?|thank you|cam on)[\s!.,]*$/.test(norm(q))) {
+      if (/^\s*(hi|hello|hey|xin chao|chao( ban)?|good (morning|afternoon|evening)|how are you)[\s!.,?]*$/.test(norm(q))) {
         typing(function () {
           addBotMsg("Hello. What do you want to know?");
           suggest("Try one of these", nextQuestions(null, ctx.plan));
+        });
+        return;
+      }
+      if (/^\s*(ok|okay|thanks?|thank you( very much)?|cam on( ban)?|bye|goodbye|great|good|nice|cool)[\s!.,]*$/.test(norm(q))) {
+        typing(function () {
+          addBotMsg("You are welcome. You can ask another question, or write to Thong directly.",
+            [{ t: "mailto", href: "mailto:" + EMAIL, l: "Write an email" }]);
+          suggest("You can also ask", nextQuestions(null, ctx.plan));
         });
         return;
       }
@@ -637,7 +649,7 @@
           var many = res.entries.length > 1;
           res.entries.forEach(function (e) {
             if (e.q) asked[e.q] = true;
-            addBotMsg(e.a, entryActions(e));
+            addBotMsg(e.a, entryActions(e, q));
           });
           ctx.plan = res.plan;
           ctx.plans = !!(res.plan || many || res.entries[0].p);
