@@ -45,3 +45,6 @@ vi-backup/
 archive-portfolio-*.html
 portfolio/
 
+
+# Proposal PDFs go to Vercel only, not to the public GitHub repository
+proposals/*.pdf

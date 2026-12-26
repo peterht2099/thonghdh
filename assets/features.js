@@ -3,7 +3,7 @@
    1. ROI / ROAS calculator
    2. Generic CSV analyzer (upload + auto column mapping + KPIs)
    3. PDF export via browser print (print-only one-pager)
-   4. Case-study Q&A chat widget (local keyword matching,
+   4. Case-study Q&A chat widget (contextual keyword matching,
       unanswered questions become a prefilled email)
    ============================================================ */
 
@@ -425,48 +425,100 @@
 
   /* =========================================================
      4. CHAT Q&A WIDGET
+     Matching lives in qa-match.js, answers in qa-data.js and
+     qa-proposals.js.
      ========================================================= */
   (function () {
     var fab = $("chatFab");
-    if (!fab) return;
-    var panel = $("chatPanel"), body = $("chatBody"), form = $("chatForm"),
-        input = $("chatText"), chipsWrap = $("chatChips");
-    var opened = false;
-    var mailMode = false;
+    if (!fab || !window.PortfolioMatch) return;
+    var panel = $("chatPanel"), body = $("chatBody"), form = $("chatForm"), input = $("chatText");
     var EMAIL = "hieuthong.workmail@gmail.com";
+    var PLANS = window.PORTFOLIO_PLANS || {}, PLAN_QA = window.PORTFOLIO_PLAN_QA || [], ABOUT_QA = window.PORTFOLIO_ABOUT_QA || [];
+    var bot = window.PortfolioMatch.create({ site: window.PORTFOLIO_QA, about: ABOUT_QA, planQa: PLAN_QA, plans: PLANS });
 
-    var QA = (window.PORTFOLIO_QA || []).map(function (e) {
-      return { kw: e.kw.map(norm), a: e.a, actions: e.actions || [] };
-    });
-    var FALLBACK = window.PORTFOLIO_FALLBACK || { a: "I do not have an answer to this question yet.", actions: [] };
+    var ctx = { plan: null, plans: false };  /* what the conversation is about now */
+    var pending = null;                      /* question waiting for a plan name */
+    var mailMode = false, greeted = {}, asked = {}, opener = null, lastUser = null;
 
-    var CHIPS = [
-      { label: "How did Ling Tutor reach 70% D7 ROAS?", q: "How did Ling Tutor reach 70% D7 ROAS?" },
-      { label: "How did Lacoste reach 8.3 ROAS?", q: "How did Lacoste reach 8.3 ROAS?" },
-      { label: "How did JNTO lower its unit cost?", q: "How did JNTO lower its unit cost?" },
-      { label: "How do you handle a brief?", q: "How do you handle a brief?" },
-      { label: "Where can I upload a CSV?", q: "Where can I upload a CSV?" },
-      { label: "What does the LTV and IAA tool calculate?", q: "What does the LTV and IAA tool calculate?" },
-      { label: "Send Thong a message", q: "__MAIL__" }
+    /* suggestion buttons carry a short label; the full question is sent */
+    var SITE_QS = [
+      { s: "Ling Tutor: 70% D7 ROAS", q: "How did Ling Tutor reach 70% D7 ROAS?" },
+      { s: "Lacoste: 8.3 ROAS", q: "How did Lacoste reach 8.3 ROAS?" },
+      { s: "Handling a brief", q: "How do you handle a brief?" },
+      { s: "JNTO: lower unit cost", q: "How did JNTO lower its unit cost?" },
+      { s: "Traindoku: CPI $0.45", q: "How did Traindoku Puzzle reach a CPI of $0.45?" },
+      { s: "LTV tool", q: "What does the LTV and IAA tool calculate?" }
     ];
+    var MAIL = { s: "Send a message", q: "__MAIL__" };
+    function summaryOf(p) {
+      var e = PLAN_QA.filter(function (x) { return x.p === p; })[0];
+      return { s: PLANS[p].name, q: e.q };
+    }
+    var ALL_QA = PLAN_QA.filter(function (e) { return e.p === "all"; });
+    var TOPICS = {
+      general: {
+        hi: "Hello, I am the assistant on <b>Thong</b>'s website. Ask about app and game campaigns, the 5 case studies, the 3 media proposals, his experience or the tools on this page.",
+        qs: [ALL_QA[0]].concat(SITE_QS.slice(0, 3), [MAIL])
+      },
+      proposals: {
+        hi: "Ask about any of the three proposals, for example budget, creatives, risks or expected results. The answer is short and gives you the slide number.",
+        qs: Object.keys(PLANS).map(summaryOf).concat([ALL_QA[2]])
+      },
+      about: {
+        hi: "What do you want to know about <b>Thong</b>? You can start with one of the questions below.",
+        qs: ABOUT_QA
+      }
+    };
 
-    function scrollDown() { body.scrollTop = body.scrollHeight; }
+    function reveal() {
+      /* keep the question at the top, so a long answer is read from its start */
+      if (!lastUser) { body.scrollTop = body.scrollHeight; return; }
+      body.scrollTop += lastUser.getBoundingClientRect().top - body.getBoundingClientRect().top - 12;
+    }
 
     function addUserMsg(text) {
+      clearSuggestions();
       var m = document.createElement("div");
       m.className = "chat-msg user";
       m.textContent = text;
       body.appendChild(m);
-      scrollDown();
+      lastUser = m;
+      body.scrollTop = body.scrollHeight;
     }
 
-    function addActions(container, actions, question) {
+    var sugs = $("chatSugs");
+    function clearSuggestions() { sugs.innerHTML = ""; sugs.hidden = true; }
+    function suggest(title, items) {
+      clearSuggestions();
+      if (!items.length) return;
+      var h = document.createElement("div");
+      h.className = "chat-sugs-title";
+      h.textContent = title;
+      sugs.appendChild(h);
+      items.forEach(function (it) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "chat-sug";
+        b.textContent = it.s;
+        if (it.q !== "__MAIL__") b.title = it.show || it.q;
+        b.addEventListener("click", function () {
+          addUserMsg(it.show || (it.q === "__MAIL__" ? "Send Thong a message" : it.q));
+          respond(it.q);
+          panel.focus({ preventScroll: true });
+        });
+        sugs.appendChild(b);
+      });
+      sugs.hidden = false;
+    }
+
+    function addActions(container, actions) {
       var wrap = document.createElement("div");
       wrap.className = "chat-actions";
       actions.forEach(function (act) {
-        if (act.t === "mailto") {
+        if (act.t === "mailto" || act.t === "file") {
           var a = document.createElement("a");
           a.href = act.href || ("mailto:" + EMAIL);
+          if (act.t === "file") { a.target = "_blank"; a.rel = "noopener"; }
           a.textContent = act.l || "Write an email";
           wrap.appendChild(a);
         } else {
@@ -489,13 +541,12 @@
       container.appendChild(wrap);
     }
 
-    function addBotMsg(html, actions, question) {
+    function addBotMsg(html, actions) {
       var m = document.createElement("div");
       m.className = "chat-msg bot";
       m.innerHTML = html;
       body.appendChild(m);
-      if (actions && actions.length) addActions(m, actions, question);
-      scrollDown();
+      if (actions && actions.length) addActions(m, actions);
     }
 
     function typing(cb) {
@@ -503,10 +554,11 @@
       t.className = "chat-typing";
       t.innerHTML = "<span></span><span></span><span></span>";
       body.appendChild(t);
-      scrollDown();
+      body.scrollTop = body.scrollHeight;
       setTimeout(function () {
         t.remove();
         cb();
+        reveal();
       }, reduceMotion ? 0 : 420);
     }
 
@@ -516,27 +568,44 @@
         "&body=" + encodeURIComponent(question + "\n\nSent from the chat on the portfolio website.");
     }
 
-    /* phrase keywords (with a space or hyphen) match as substrings;
-       single words match on word boundaries so "app" no longer hits
-       "approach", nor "atc" hit "match" */
-    function wordHit(hay, kw) {
-      if (/[ \-]/.test(kw)) return hay.indexOf(kw) !== -1;
-      var safe = kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      return new RegExp("(^|[^a-z0-9])" + safe + "([^a-z0-9]|$)").test(hay);
+    function entryActions(e) {
+      if (e.pg && PLANS[e.p]) {
+        return [{ t: "file", href: PLANS[e.p].file + "#page=" + e.pg, l: "Open slide " + e.pg }];
+      }
+      if (e.p === "all") return [{ t: "section", v: "proposals", l: "View the proposals" }];
+      return e.actions || [];
     }
 
-    function match(q) {
-      var n = norm(q);
-      var best = null, bestScore = 0;
-      QA.forEach(function (e) {
-        var score = 0;
-        e.kw.forEach(function (k) { if (wordHit(n, k)) score++; });
-        if (score > bestScore) { bestScore = score; best = e; }
-      });
-      return bestScore > 0 ? best : null;
+    /* next questions: same plan first, then the rest of the site */
+    function nextQuestions(entry, plan) {
+      var from;
+      if (plan) {
+        var own = PLAN_QA.filter(function (e) { return e.p === plan; });
+        var at = own.indexOf(entry);
+        from = own.slice(at + 1).concat(own.slice(0, at + 1));
+      } else if (ABOUT_QA.indexOf(entry) !== -1) {
+        from = ABOUT_QA.concat(SITE_QS);
+      } else if (entry && entry.p === "all") {
+        from = TOPICS.proposals.qs.concat(ALL_QA);
+      } else {
+        from = SITE_QS.concat(ALL_QA[0], ABOUT_QA);
+      }
+      return from.filter(function (x) {
+        if (x === entry || asked[x.q]) return false;
+        /* leave out a question that leads to the answer just given */
+        return !(entry && !entry.q && bot.find(x.q, {}).entries && bot.find(x.q, {}).entries[0] === entry);
+      }).slice(0, 3);
     }
 
     function respond(q) {
+      if (/^__MAIL__/.test(q)) {
+        typing(function () {
+          mailMode = true;
+          addBotMsg("OK. Type your message in the box below. I will prepare an email to <b>" +
+            EMAIL + "</b> so Thong can read it and reply to you directly.");
+        });
+        return;
+      }
       if (mailMode) {
         mailMode = false;
         typing(function () {
@@ -547,58 +616,80 @@
         });
         return;
       }
-      if (/^__MAIL__/.test(q)) {
+      if (/^\s*(hi|hello|hey|xin chao|chao( ban)?|thanks?|thank you|cam on)[\s!.,]*$/.test(norm(q))) {
         typing(function () {
-          mailMode = true;
-          addBotMsg("OK. Type your message in the box below. I will prepare an email to <b>" +
-            EMAIL + "</b> so Thong can read it and reply to you directly.");
+          addBotMsg("Hello. What do you want to know?");
+          suggest("Try one of these", nextQuestions(null, ctx.plan));
         });
         return;
       }
+      asked[q] = true;
+      var res = bot.find(q, ctx);
+      /* the visitor typed only a plan name after "which plan?" */
+      if (pending && res.plan && window.PortfolioMatch.tokens(q).length <= 3) {
+        q = pending + " " + PLANS[res.plan].name + " plan";
+        res = bot.find(q, ctx);
+      }
+      pending = null;
+
       typing(function () {
-        var hit = match(q);
-        if (hit) {
-          addBotMsg(hit.a, hit.actions, q);
+        if (res.type === "answer") {
+          var many = res.entries.length > 1;
+          res.entries.forEach(function (e) {
+            if (e.q) asked[e.q] = true;
+            addBotMsg(e.a, entryActions(e));
+          });
+          ctx.plan = res.plan;
+          ctx.plans = !!(res.plan || many || res.entries[0].p);
+          suggest("You can also ask", nextQuestions(res.entries[0], res.plan));
+        } else if (res.type === "which") {
+          pending = res.ask;
+          ctx.plans = true;
+          addBotMsg("Which proposal do you mean?");
+          suggest("Choose one", res.plans.map(function (p) {
+            return { s: PLANS[p].name, show: PLANS[p].name, q: res.ask + " " + PLANS[p].name + " plan" };
+          }));
         } else {
-          addBotMsg(FALLBACK.a, [
-            { t: "mailto", href: mailtoLink(q), l: "Send this question by email" }
-          ], q);
+          addBotMsg((window.PORTFOLIO_FALLBACK || {}).a || "I do not have an answer to this question yet.",
+            [{ t: "mailto", href: mailtoLink(q), l: "Send this question by email" }]);
+          suggest("Questions I can answer", nextQuestions(null, res.plan));
         }
       });
     }
 
-    function greet() {
-      addBotMsg("Hello, I am the assistant on <b>Thong</b>'s website. Ask me about user acquisition for apps (Ling Tutor, Traindoku Puzzle, Galaxy Play, Bonboncar, games at Blue Media), the 5 case studies (Lacoste, LyN, JNTO, ACFC, Binrou Bakery), his experience, how he works, or how to use Try my tool to calculate ROI and analyze a CSV. If I do not have the answer, I will prepare an email so you can send your question to Thong directly.");
-    }
-
-    function open() {
+    function open(topic, from) {
+      topic = TOPICS[topic] ? topic : "general";
+      opener = from || fab;
       panel.classList.add("open");
-      if (!opened) {
-        opened = true;
-        greet();
+      if (!greeted[topic] && (topic !== "general" || !body.children.length)) {
+        greeted[topic] = true;
+        clearSuggestions();
+        lastUser = null;
+        if (topic === "proposals") { ctx.plans = true; ctx.plan = null; }
+        if (topic === "about") { ctx.plans = false; ctx.plan = null; }
+        addBotMsg(TOPICS[topic].hi);
+        suggest("Try one of these", TOPICS[topic].qs);
+        reveal();
       }
-      input.focus();
+      /* on a phone the keyboard would cover the questions */
+      var touch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+      (touch ? panel : input).focus({ preventScroll: true });
     }
-    function close() { panel.classList.remove("open"); }
+    function close() {
+      if (!panel.classList.contains("open")) return;
+      panel.classList.remove("open");
+      if (opener) opener.focus({ preventScroll: true });
+    }
 
     fab.addEventListener("click", function () {
-      panel.classList.contains("open") ? close() : open();
+      panel.classList.contains("open") ? close() : open("general", fab);
+    });
+    [].forEach.call(document.querySelectorAll("[data-chat]"), function (b) {
+      b.addEventListener("click", function () { open(b.getAttribute("data-chat"), b); });
     });
     $("chatClose").addEventListener("click", close);
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") close();
-    });
-
-    CHIPS.forEach(function (c) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "chat-chip";
-      b.textContent = c.label;
-      b.addEventListener("click", function () {
-        addUserMsg(c.label);
-        respond(c.q);
-      });
-      chipsWrap.appendChild(b);
     });
 
     form.addEventListener("submit", function (e) {
